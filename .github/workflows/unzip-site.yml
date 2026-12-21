@@ -1,0 +1,32 @@
+name: Unzip site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract website into repository root
+        run: |
+          set -e
+          mkdir -p /tmp/site
+          unzip -o souqna-website.zip -d /tmp/site
+          index=$(find /tmp/site -maxdepth 4 -iname index.html -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)
+          echo "index: $index"
+          test -n "$index"
+          root=$(dirname "$index")
+          echo "root: $root"
+          find "$root" -maxdepth 2 -print
+          rsync -a --exclude='.git/' "$root"/ ./
+          rm -f souqna-website.zip
+          rm -rf __MACOSX
+          find . -path ./.git -prune -o -name .DS_Store -exec rm -f {} +
+          rm -f .github/workflows/unzip-site.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish Souqna website contents"
+          git push
