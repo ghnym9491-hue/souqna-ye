@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سوقنا — سوق اليمن للبيع والشراء</title>
+<meta property="og:title" content="سوقنا — سوق اليمن للبيع والشراء">
+<meta property="og:description" content="بيع واشترِ أراضي وعقارات وسيارات وإلكترونيات وأثاث في اليمن. انشر إعلانك مجانًا وتواصل مع البائع مباشرة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://souqna-ye.netlify.app/">
+<meta property="og:image" content="https://souqna-ye.netlify.app/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="سوقنا — منصة يمنية لبيع وشراء الأراضي والعقارات والإلكترونيات والأدوات المنزلية، من غنيم سوفت.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0757b8">
+<style>
+:root{--ink:#10243a;--muted:#68798c;--blue:#0757b8;--blue2:#0b7ee8;--sky:#eaf4ff;--bg:#f3f7fc;--card:#fff;--line:#dbe7f3;--gold:#f2b544;--red:#c62828;--green:#11875d;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;padding-bottom:76px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+.top{background:linear-gradient(145deg,#043d85,#0877d8 65%,#19a7e8);color:#fff;padding:14px 16px 20px;border-radius:0 0 26px 26px;box-shadow:0 10px 28px #0757b833}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px}.logo{width:42px;height:42px;border-radius:13px;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:24px;font-weight:950;box-shadow:inset 0 -4px 0 #dbeafe}
+.brand h1{margin:0;font-size:22px;line-height:1}.brand small{font-size:11px;opacity:.88}
+.iconbtn{border:1px solid #ffffff55;background:#ffffff1c;color:#fff;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px}
+.hero{max-width:1120px;margin:18px auto 0}.hero h2{margin:0;font-size:25px;line-height:1.45}.hero p{margin:5px 0 14px;opacity:.92;line-height:1.7}
+.search{display:flex;gap:7px;background:#fff;padding:6px;border-radius:16px;box-shadow:0 12px 28px #043d8540}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:9px 11px;background:transparent}
+.btn{border:0;border-radius:12px;padding:10px 15px;background:var(--sky);color:var(--blue);font-weight:850}
+.btn.primary{background:var(--blue);color:#fff}.btn.gold{background:var(--gold);color:#332100}.btn.danger{background:#fdecec;color:var(--red)}.btn.small{padding:7px 10px;font-size:12.5px;border-radius:10px}
+main{max-width:1120px;margin:auto;padding:16px 14px 28px}
+.cats{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:2px 0 14px}
+.cat{border:1px solid var(--line);background:#fff;border-radius:15px;padding:10px 3px;text-align:center;font-weight:800;font-size:12px;color:var(--ink)}
+.cat span{display:block;font-size:22px;margin-bottom:4px}.cat.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}
+.toolbar h2{font-size:18px;margin:0}.filters{display:flex;gap:7px;flex-wrap:wrap}.filters select{padding:8px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:11px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 5px 16px #174a7c0d}
+.thumb{height:128px;background:linear-gradient(145deg,#bfe0ff,#e8f5ff);display:grid;place-items:center;font-size:52px;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}.badge{position:absolute;top:8px;right:8px;background:#043d85e8;color:#fff;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.fav{position:absolute;top:7px;left:7px;border:0;width:33px;height:33px;border-radius:50%;background:#fffffff0;font-size:16px}
+.cardbody{padding:11px}.card h3{margin:0 0 5px;font-size:15px;line-height:1.45;min-height:42px}.price{color:var(--blue);font-size:16px;font-weight:950}.meta{color:var(--muted);line-height:1.65;font-size:12.5px}
+.card .btn{width:100%;margin-top:9px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:0 7px 22px #174a7c0d}
+.hidden{display:none!important}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+label{font-weight:800;display:grid;gap:6px;font-size:13px}input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cfdeee;border-radius:12px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #0b7ee822}.full{grid-column:1/-1}
+.upload{border:2px dashed #9fc8f2;background:var(--sky);border-radius:16px;padding:16px;text-align:center}
+.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.preview img{width:86px;height:68px;object-fit:cover;border-radius:11px;border:1px solid var(--line)}
+.status{display:inline-block;padding:3px 9px;border-radius:999px;background:#fff3d6;color:#795a12;font-weight:850;font-size:12px}
+.status.approved{background:#dff5ea;color:var(--green)}.status.rejected{background:#fde3e3;color:var(--red)}.status.needs_edit{background:#ffe8c7;color:#8a5200}
+.mylist{display:grid;grid-template-columns:92px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin:10px 0}
+.mylist img,.mythumb{width:92px;height:82px;border-radius:12px;object-fit:cover;background:var(--sky);display:grid;place-items:center;font-size:38px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.bottomnav{position:fixed;z-index:15;bottom:0;right:0;left:0;background:#fffffff5;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+.bottomnav button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:11.5px;padding:5px 2px;border-radius:12px}
+.bottomnav button span{display:block;font-size:21px;line-height:1.15}.bottomnav button.active{color:var(--blue);background:var(--sky)}
+.badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#e53935;color:#fff;font-size:11px;vertical-align:top}.bottomnav .sellmain{color:#fff;background:var(--blue);margin:-18px 5px 0;padding-top:10px;box-shadow:0 9px 20px #0757b855}
+.modal{position:fixed;inset:0;background:#071d3599;display:grid;place-items:end center;z-index:30;padding:0}
+.modalbox{background:#fff;border-radius:24px 24px 0 0;max-width:720px;width:100%;max-height:92dvh;overflow:auto;padding:18px 18px 90px;-webkit-overflow-scrolling:touch}
+.close{float:left;border:0;background:var(--sky);color:var(--blue);border-radius:50%;width:35px;height:35px;font-size:18px}
+.detailimg{width:100%;height:285px;object-fit:cover;border-radius:17px;background:linear-gradient(145deg,#bfe0ff,#e8f5ff);display:grid;place-items:center;font-size:90px;overflow:hidden}
+.gallery{display:flex;gap:7px;margin-top:8px;overflow:auto}.gallery img{width:72px;height:56px;object-fit:cover;border-radius:10px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.empty{text-align:center;color:var(--muted);padding:38px 12px;line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.stat{background:var(--sky);border-radius:15px;padding:13px;text-align:center}.stat b{display:block;font-size:20px;color:var(--blue)}
+.profilehead{display:flex;gap:12px;align-items:center}.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--blue),#19a7e8);color:#fff;display:grid;place-items:center;font-size:25px;font-weight:950}
+.menu{display:grid;gap:8px;margin-top:14px}.menu button{display:flex;justify-content:space-between;border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px;font-weight:850;color:var(--ink)}
+footer{max-width:1120px;margin:0 auto 12px;padding:18px;text-align:center;color:var(--muted);line-height:1.9;font-size:12.5px}
+.welcome{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#043d85,#0877d8 62%,#19a7e8);color:#fff;overflow:auto;padding:26px 18px}
+.welcomecard{max-width:460px;margin:4vh auto;background:#fff;color:var(--ink);border-radius:26px;padding:22px;box-shadow:0 24px 60px #03294f55}
+.welcomecard .logo{margin:auto;width:64px;height:64px;font-size:36px;background:var(--sky)}
+.welcomecard h2{text-align:center;margin:12px 0 4px;font-size:25px}.welcomecard>p{text-align:center;color:var(--muted);line-height:1.8}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sky);padding:4px;border-radius:13px;margin:15px 0}
+.tabs button{border:0;background:transparent;padding:9px;border-radius:10px;font-weight:900;color:var(--muted)}.tabs button.active{background:#fff;color:var(--blue);box-shadow:0 3px 10px #0757b81f}
+.toast{position:fixed;bottom:88px;right:50%;transform:translateX(50%);background:#10243a;color:#fff;padding:11px 17px;border-radius:999px;z-index:60;box-shadow:0 12px 28px #0004;max-width:92vw;text-align:center}
+.promo{background:linear-gradient(135deg,#0757b8,#19a7e8);color:#fff;border-radius:18px;padding:15px;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}.promo h3{margin:0 0 4px}.promo p{margin:0;opacity:.92;line-height:1.7}.featured{position:absolute;bottom:8px;right:8px;background:var(--gold);color:#332100;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:950}.chips{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 11px;font-weight:800}.notice{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;margin:9px 0;line-height:1.8}.preview figure{margin:0;position:relative}.preview button{position:absolute;top:4px;left:4px;border:0;border-radius:50%;width:26px;height:26px;background:#c62828;color:#fff}.preview figcaption{font-size:11px;text-align:center;color:var(--muted)}body.dark{--ink:#eaf3ff;--muted:#a9bdd1;--sky:#12345c;--bg:#071827;--card:#0d243d;--line:#244765}body.dark .card,body.dark .panel,body.dark .cat,body.dark .menu button,body.dark .mylist,body.dark .notice,body.dark .modalbox,body.dark .welcomecard{background:var(--card);color:var(--ink)}body.dark input,body.dark select,body.dark textarea{background:#102d4b;color:var(--ink);border-color:var(--line)}body.dark .bottomnav{background:#0d243df5}body.dark .search{background:#0d243d}body.dark .search input{color:var(--ink)}
+.adminhero{background:linear-gradient(135deg,#03294f,#0757b8 65%,#0b7ee8);color:#fff;border-radius:20px;padding:18px;margin:-4px -4px 14px}.adminhero h2{margin:0 0 5px;font-size:23px}.adminhero p{margin:0;opacity:.9;line-height:1.7}.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}.kpi{background:var(--sky);border:1px solid var(--line);border-radius:16px;padding:14px}.kpi b{display:block;font-size:23px;color:var(--blue)}.kpi span{color:var(--muted);font-weight:800}.admintabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}.admintabs button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 13px;font-weight:900}.admintabs button.active{background:var(--blue);color:#fff}.barrow{display:grid;grid-template-columns:110px 1fr 32px;gap:8px;align-items:center;margin:8px 0}.bar{height:10px;background:var(--sky);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#19a7e8);border-radius:999px}.userrow{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;margin:9px 0}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:700px){.modal{place-items:center;padding:18px}.modalbox{border-radius:24px}.grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}.thumb{height:165px}}
+@media(max-width:560px){.cats{grid-template-columns:repeat(4,1fr)}.cat:nth-child(n+5){grid-column:span 1}.hero h2{font-size:22px}}
+body.web{padding-bottom:150px}body.web .bottomnav{bottom:52px;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px #0003}
+#aiBtn{position:fixed;left:10px;bottom:165px;font-size:12px;z-index:16;border:0;border-radius:999px;background:linear-gradient(135deg,#0757b8,#19a7e8);color:#fff;font-weight:900;padding:11px 15px;box-shadow:0 10px 24px #0757b866}body.web #aiBtn{bottom:220px}
+.aichat{display:grid;gap:8px;max-height:46vh;overflow:auto;margin:10px 0}.aimsg{padding:9px 12px;border-radius:14px;line-height:1.8;max-width:88%}.aimsg.bot{background:var(--sky);justify-self:start}.aimsg.me{background:var(--blue);color:#fff;justify-self:end}.aiquick{display:flex;gap:6px;flex-wrap:wrap}
+
+/* 4.3 clean UI */
+.hero{padding:14px!important;border-radius:18px!important}.hero h2{font-size:19px!important;margin:0 0 4px}.hero p{font-size:12.5px;margin:0 0 10px;opacity:.92}
+.search{display:flex;gap:8px}.search input{flex:1;padding:12px;border-radius:13px;border:0;font-size:14px}.search .btn{padding:0 20px;border-radius:13px}
+.promo{padding:11px 13px!important;border-radius:16px!important;margin:12px 0!important}.promo h3{font-size:14.5px}.promo p{font-size:12px}
+.cats{display:flex!important;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{min-width:82px;padding:10px 6px!important;border-radius:15px!important;font-size:12px!important}
+.toolbar{margin:4px 0 10px}.toolbar h2{font-size:17px;margin:0}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.filters select,.filters input{padding:9px!important;border-radius:11px!important;font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{border-radius:16px!important;overflow:hidden}.thumb{height:118px!important}.cardbody{padding:9px!important}.cardbody h3{font-size:13px!important;line-height:1.5;min-height:39px}.price{font-size:14px!important}.meta{font-size:11px!important;line-height:1.7}
+#recentBox .chips{flex-wrap:nowrap;overflow-x:auto}
+main{padding:0 12px!important;max-width:1120px;margin:auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="nav">
+    <div class="brand"><div class="logo">س</div><div><h1>سوقنا</h1><small>من غنيم سوفت · اليمن</small></div></div>
+    <div style="display:flex;gap:6px"><button class="iconbtn" onclick="refreshNow()" title="تحديث">🔄</button><button class="iconbtn" onclick="toggleDark()" title="الوضع الليلي">🌙</button><button class="iconbtn" onclick="openInbox()" style="background:#e8f3ff;color:#0757b8;font-weight:950">💬 رسائلي <span id="chatCount" class="badge hidden"></span></button><button class="iconbtn" onclick="openNotices()">🔔 <span id="noticeCount"></span></button><button class="iconbtn" id="authBtn" onclick="openProfile()">حسابي</button></div>
+  </div>
+  <div id="announcement" class="hidden" style="margin:12px 0;background:linear-gradient(135deg,#f2b544,#ffd97a);color:#332100;border-radius:15px;padding:12px 14px;font-weight:900;line-height:1.8;text-align:center"></div><section class="hero">
+    <h2>كل ما تريد بيعه وشراءه في مكان واحد</h2>
+    <p>أراضٍ وعقارات وإلكترونيات وأدوات منزلية وسيارات وأثاث، وكل إعلان يُراجع قبل نشره.</p>
+    <div class="search"><input id="search" placeholder="ابحث عن أرض، لابتوب، ثلاجة، سيارة..." oninput="render()"><button class="btn gold" onclick="render()">بحث</button></div>
+  </section>
+</header>
+
+<main>
+  <section id="view-home">
+    <div class="promo"><div><h3>🎁 أول 50 بائعًا: تمييز مجاني أسبوعًا</h3><p>انشر إعلانك مجانًا الآن، واطلب تمييزه من «إعلاناتي» ليظهر في الأعلى.</p></div><div style="display:grid;gap:7px"><button class="btn gold" onclick="openSell()">انشر الآن</button><a class="btn" id="dlApp" href="souqna.apk" download onclick="trackEvent('apk_download')" style="text-align:center;text-decoration:none">📱 حمّل التطبيق</a></div></div><div class="cats" id="cats"></div><div id="recentBox"></div>
+    <div class="toolbar"><h2>أحدث الإعلانات</h2>
+      <div class="filters">
+        <select id="cityFilter" onchange="render()"><option value="">كل المحافظات</option></select><button class="btn small" onclick="document.getElementById('advFilters').classList.toggle('hidden')">⚙️ فلاتر</button><span id="advFilters" class="hidden" style="display:contents">
+        <input id="areaFilter" placeholder="الحي / المنطقة" oninput="render()" style="width:130px;padding:8px;border:1px solid var(--line);border-radius:11px"><input id="minPrice" type="number" placeholder="أقل سعر" oninput="render()" style="width:105px;padding:8px;border:1px solid var(--line);border-radius:11px"><input id="maxPrice" type="number" placeholder="أعلى سعر" oninput="render()" style="width:105px;padding:8px;border:1px solid var(--line);border-radius:11px"><select id="conditionFilter" onchange="render()"><option value="">كل الحالات</option><option>جديد</option><option>مستعمل - ممتاز</option><option>مستعمل - جيد</option></select><select id="sort" onchange="render()"><option value="featured">المميزة أولًا</option><option value="new">الأحدث</option><option value="low">الأقل سعرًا</option><option value="high">الأعلى سعرًا</option><option value="views">الأكثر مشاهدة</option></select><button class="btn small" onclick="saveSearch()">🔔 احفظ بحثي</button></span>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="view-sell" class="panel hidden">
+    <h2 id="sellTitle">انشر إعلانك</h2>
+    <p class="meta">املأ التفاصيل وأرفق صورًا واضحة. سيصل الإعلان إلى مالك المنصة للمراجعة قبل النشر.</p>
+    <form class="form" id="sellForm" onsubmit="submitListing(event)" oninput="saveDraft()">
+      <label>عنوان الإعلان<input id="f-title" required maxlength="90" placeholder="مثال: لابتوب لينوفو بحالة ممتازة"></label>
+      <label>القسم<select id="f-category" onchange="renderExtraFields()"></select></label>
+      <label>السعر<input id="f-price" type="number" min="0" required></label>
+      <label>العملة<select id="f-currency"><option>ر.ي</option><option>دولار</option><option>ر.س</option></select></label>
+      <label>المحافظة<select id="f-city" required></select></label>
+      <label>المنطقة<input id="f-area" placeholder="الحي أو أقرب معلم"></label>
+      <label>الحالة<select id="f-condition"><option>جديد</option><option>مستعمل - ممتاز</option><option>مستعمل - جيد</option><option>لا ينطبق</option></select></label>
+      <label>رقم التواصل<input id="f-phone" inputmode="tel" required placeholder="7xxxxxxxx"></label><label>السعر قابل للتفاوض؟<select id="f-negotiable"><option value="yes">نعم</option><option value="no">لا، السعر نهائي</option></select></label>
+      <div class="full" id="extraFields"></div>
+      <div class="full upload">
+        <strong>📷 صور المنتج أو العقار</strong>
+        <p class="meta">اختر حتى 8 صور. سنضغطها تلقائيًا حتى تُحفظ وتظهر بسرعة.</p>
+        <input id="f-images" type="file" accept="image/*" multiple onchange="previewImages(event)">
+        <div class="preview" id="preview"></div>
+      </div>
+      <label class="full">التفاصيل<textarea id="f-desc" rows="5" required placeholder="المواصفات، المساحة، الأوراق، سبب البيع، هل السعر قابل للتفاوض؟"></textarea></label>
+      <div class="full actions"><button class="btn primary" type="submit">إرسال للمراجعة</button><button class="btn" type="button" onclick="showView('home')">إلغاء</button></div>
+    </form>
+  </section>
+
+  <section id="view-mine" class="panel hidden"><h2>إعلاناتي</h2><div id="mine"></div></section>
+  <section id="view-fav" class="panel hidden"><h2>المفضلة ❤️</h2><div class="grid" id="favGrid"></div></section>
+
+  <section id="view-profile" class="panel hidden">
+    <div id="profileBox"></div>
+  </section>
+
+  <section id="view-admin" class="panel hidden">
+    <div class="adminhero"><h2>🛡️ لوحة مالك سوقنا</h2><p>مركز تحكم المهندس محمد غنيم · غنيم سوفت<br>مراجعة الإعلانات والمستخدمين والبلاغات وإحصاءات المنصة.</p></div>
+    <div class="admintabs" id="adminTabs"></div>
+    <div id="adminContent"></div>
+  </section>
+</main>
+
+<footer><strong>سوقنا</strong> · منصة تابعة لشركة غنيم سوفت<br>المهندس محمد غنيم: <a href="tel:+967781250733" dir="ltr">+967 781 250 733</a> · <a href="https://wa.me/967781250733" target="_blank" rel="noopener">واتساب</a><br><a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a><br>الإصدار 4.3 · إشعارات دفع</footer>
+
+<nav class="bottomnav">
+  <button data-nav="home" onclick="showView('home')"><span>⌂</span>الرئيسية</button>
+  <button data-nav="fav" onclick="openFav()"><span>♡</span>المفضلة</button>
+  <button class="sellmain" onclick="openSell()"><span>＋</span>انشر</button>
+  <button data-nav="messages" onclick="openInbox()"><span>💬</span>رسائلي <b id="chatCountBottom" class="badge hidden"></b></button><button data-nav="mine" onclick="openMine()"><span>▦</span>إعلاناتي</button>
+  <button data-nav="profile" onclick="openProfile()"><span>◉</span>حسابي</button>
+</nav>
+
+<div id="welcome" class="welcome hidden"></div>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modalbox" id="modalBox"></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const CATEGORIES=["الكل","أراضٍ وعقارات","إلكترونيات","أدوات منزلية","سيارات","أثاث","أخرى"];
+const GOVS=["أمانة العاصمة","صنعاء","عدن","تعز","الحديدة","إب","ذمار","حضرموت","المهرة","شبوة","مأرب","الجوف","صعدة","حجة","عمران","المحويت","ريمة","البيضاء","الضالع","لحج","أبين","سقطرى"];
+const ICONS={"الكل":"🛍️","أراضٍ وعقارات":"🏡","إلكترونيات":"💻","أدوات منزلية":"🏠","سيارات":"🚗","أثاث":"🛋️","أخرى":"📦"};
+const seed=[
+{id:"s1",title:"أرض سكنية في ضواحي صنعاء",category:"أراضٍ وعقارات",price:18000000,currency:"ر.ي",city:"صنعاء",area:"حزيز",condition:"لا ينطبق",phone:"781250733",desc:"أرض سكنية قريبة من الخدمات والطريق الرئيسي. التفاصيل والأوراق عند التواصل.",seller:"إدارة سوقنا",status:"approved",images:[],created:Date.now()-86400000},
+{id:"s2",title:"لابتوب لينوفو بحالة ممتازة",category:"إلكترونيات",price:350,currency:"دولار",city:"صنعاء",area:"التحرير",condition:"مستعمل - ممتاز",phone:"781250733",desc:"لابتوب نظيف مناسب للدراسة والعمل، مع الشاحن. المعاينة قبل الشراء.",seller:"بائع موثوق",status:"approved",images:[],created:Date.now()-43200000},
+{id:"s3",title:"ثلاجة منزلية كبيرة",category:"أدوات منزلية",price:650000,currency:"ر.ي",city:"تعز",area:"وسط المدينة",condition:"مستعمل - جيد",phone:"781250733",desc:"ثلاجة واسعة وتبريد ممتاز، مناسبة لعائلة كبيرة.",seller:"بائع موثوق",status:"approved",images:[],created:Date.now()-21600000}
+];
+function loadState(){
+  let old=null;try{old=JSON.parse(localStorage.getItem("souqna_v1")||"null")}catch(e){}
+  let cur=null;try{cur=JSON.parse(localStorage.getItem("souqna_v2")||"null")}catch(e){}
+  const base=cur||{users:old?.users||[],session:old?.session||null,listings:old?.listings?.length?old.listings:seed,favorites:old?.favorites||[],guest:false,welcomed:false};
+ base.reports=base.reports||[];base.notices=base.notices||[];base.recent=base.recent||[];base.draft=base.draft||null;base.dark=!!base.dark;return base;
+}
+let state=loadState(),activeCat="الكل",editingId=null,uploadedImages=[],authMode="register";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>Number(n).toLocaleString("ar-YE");
+function save(){try{localStorage.setItem("souqna_v2",JSON.stringify(state));return true}catch(e){toast("مساحة الحفظ ممتلئة؛ جرّب صورًا أقل أو أصغر");return false}}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(window._toast);window._toast=setTimeout(()=>$("toast").classList.add("hidden"),3400)}
+function currentUser(){return state.users.find(u=>u.id===state.session)||null}
+function statusText(s){return{pending:"بانتظار المراجعة",approved:"منشور",rejected:"مرفوض",needs_edit:"يحتاج تعديلًا",sold:"تم البيع"}[s]||s}
+function showView(name){["home","sell","mine","fav","profile","admin"].forEach(v=>$("view-"+v).classList.toggle("hidden",v!==name));
+ document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===name));window.scrollTo({top:0,behavior:"smooth"})}
+function renderCats(){$("cats").innerHTML=CATEGORIES.map(c=>`<button class="cat ${c===activeCat?"active":""}" onclick="activeCat='${c}';render()"><span>${ICONS[c]}</span>${c}</button>`).join("")}
+function ago(t){const d=Date.now()-t;if(d<3600000)return"قبل قليل";if(d<86400000)return`قبل ${Math.floor(d/3600000)} ساعة`;return`قبل ${Math.floor(d/86400000)} يوم`}
+function card(x){const fav=state.favorites.includes(x.id);return `<article class="card"><div class="thumb">${x.images?.[0]?`<img src="${x.images[0]}" alt="">`:ICONS[x.category]||"📦"}<span class="badge">${esc(x.category)}</span>${x.featured?`<span class="featured">⭐ مميز</span>`:""}<button class="fav" onclick="toggleFav('${x.id}')">${fav?"❤️":"🤍"}</button></div><div class="cardbody"><h3>${esc(x.title)}</h3><div class="price">${money(x.price)} ${esc(x.currency)}${x.negotiable==="yes"?" · قابل للتفاوض":""}</div><div class="meta">📍 ${esc(x.city)}${x.area?" - "+esc(x.area):""}<br>${x.sellerVerified?"✓ بائع موثّق · ":""}${esc(x.condition)} · ${ago(x.created)} · 👁 ${x.views||0}</div><button class="btn primary small" onclick="details('${x.id}')">التفاصيل والشراء</button></div></article>`}
+function render(){renderCats();
+ const cities=GOVS;
+ const selected=$("cityFilter").value;$("cityFilter").innerHTML=`<option value="">كل المحافظات</option>`+cities.map(c=>`<option ${c===selected?"selected":""}>${esc(c)}</option>`).join("");
+ const q=$("search").value.trim();let list=state.listings.filter(x=>x.status==="approved"&&(activeCat==="الكل"||x.category===activeCat)&&(!selected||x.city===selected)&&(!$("conditionFilter").value||x.condition===$("conditionFilter").value)&&(!$("areaFilter").value.trim()||(x.area||"").includes($("areaFilter").value.trim()))&&(!$("minPrice").value||x.price>=Number($("minPrice").value))&&(!$("maxPrice").value||x.price<=Number($("maxPrice").value))&&(!q||JSON.stringify(x).includes(q)));
+ if($("sort").value==="low")list.sort((a,b)=>a.price-b.price);else if($("sort").value==="high")list.sort((a,b)=>b.price-a.price);else if($("sort").value==="views")list.sort((a,b)=>(b.views||0)-(a.views||0));else if($("sort").value==="featured")list.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)||b.created-a.created);else list.sort((a,b)=>b.created-a.created);
+ $("grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">لا توجد إعلانات مطابقة حاليًا.<br>كن أول من ينشر إعلانًا في هذا القسم.</div>`;
+ const recent=state.recent.map(id=>state.listings.find(x=>x.id===id)).filter(x=>x&&x.status==="approved").slice(0,8);
+ $("recentBox").innerHTML=recent.length?`<div class="toolbar"><h2>شاهدتها مؤخرًا</h2></div><div class="chips">${recent.map(x=>`<button class="chip" onclick="details('${x.id}')">${ICONS[x.category]||"📦"} ${esc(x.title)}</button>`).join("")}</div>`:"";
+ const u=currentUser();$("authBtn").textContent=u?`👤 ${u.name.split(" ")[0]}`:"دخول";
+ $("noticeCount").textContent=state.notices.filter(n=>!n.read&&(!u||!n.userId||n.userId===u.id)).length||"";
+}
+function local_toggleFav(id){state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();render();if(!$("view-fav").classList.contains("hidden"))openFav()}
+function details(id){const x=state.listings.find(v=>v.id===id);if(!x)return;x.views=(x.views||0)+1;state.recent=[id,...state.recent.filter(v=>v!==id)].slice(0,12);save();const wa=`https://wa.me/967${x.phone}?text=${encodeURIComponent("مرحبًا، أريد الاستفسار عن إعلان: "+x.title+" في سوقنا")}`;
+ const gallery=(x.images||[]).map(src=>`<img src="${src}" onclick="document.getElementById('detailMain').src=this.src">`).join("");
+ $("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button>
+ ${x.images?.[0]?`<img id="detailMain" class="detailimg" src="${x.images[0]}" onclick="window.open(this.src,'_blank')" title="اضغط للتكبير">`:`<div class="detailimg">${ICONS[x.category]||"📦"}</div>`}
+ ${gallery?`<div class="gallery">${gallery}</div>`:""}
+ <h2>${esc(x.title)}</h2><div class="price" style="font-size:20px">${money(x.price)} ${esc(x.currency)}</div>
+ <p class="meta">📍 ${esc(x.city)} - ${esc(x.area)}<br>القسم: ${esc(x.category)} · الحالة: ${esc(x.condition)}<br>البائع: ${esc(x.seller)}${x.sellerVerified?" ✓ موثّق":""}${storeBadge(x.sellerId)}<br>${ratingText(x.sellerId)}</p>
+ <p style="line-height:1.9">${esc(x.desc)}</p>
+ ${x.specs&&Object.keys(x.specs).length?`<div class="report">${Object.entries(x.specs).filter(([k,v])=>v).map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`:""}
+ ${x.lat&&x.lng?`<div class="actions"><a class="btn gold" href="https://www.google.com/maps?q=${x.lat},${x.lng}" target="_blank" rel="noopener">🗺️ عرض موقع الأرض على الخريطة</a></div>`:""}
+ <div class="actions"><button class="btn primary" onclick="startChat('${x.id}')">💬 محادثة داخل سوقنا</button><a class="btn gold" href="${wa}" target="_blank" rel="noopener" onclick="trackEvent('whatsapp_click','${x.id}');localStorage.setItem('souqna_pending_buy',JSON.stringify({id:'${x.id}',title:'${esc(x.title)}',at:Date.now()}))">واتساب البائع</a><a class="btn" href="tel:+967${esc(x.phone)}">اتصال</a><button class="btn" onclick="shareListing('${x.id}')">مشاركة</button></div>
+ <p class="meta">نصيحة أمان: عاين المنتج أو العقار وتحقق من الأوراق قبل دفع أي مبلغ.</p>
+ <div class="actions"><button class="btn small" onclick="rateSeller('${x.id}','${x.sellerId}')">⭐ قيّم البائع</button><button class="btn small" onclick="sellerListings('${x.id}')">إعلانات هذا البائع</button><button class="btn danger small" onclick="reportListing('${x.id}')">الإبلاغ عن الإعلان</button></div>
+ ${(()=>{const sim=state.listings.filter(v=>v.id!==x.id&&v.status==="approved"&&(v.category===x.category||v.city===x.city)).slice(0,4);return sim.length?`<h3>إعلانات مشابهة</h3><div class="grid">${sim.map(card).join("")}</div>`:""})()}`;
+ $("modal").classList.remove("hidden")}
+async function shareListing(id){const x=state.listings.find(v=>v.id===id);const url=`https://souqna-ye.netlify.app/?listing=${x.id}`;const text=`${x.title} - ${money(x.price)} ${x.currency} في سوقنا\n${url}`;
+ if(navigator.share){try{await navigator.share({title:"سوقنا",text,url})}catch(e){}}else{await navigator.clipboard?.writeText(text);toast("تم نسخ نص الإعلان")}}
+function closeModal(){$("modal").classList.add("hidden")}
+
+/* أول دخول: إنشاء حساب أو تسجيل دخول أو تصفح كزائر */
+function showWelcome(mode="register"){authMode=mode;const reg=mode==="register";
+ $("welcome").innerHTML=`<div class="welcomecard"><div class="logo">س</div><h2>أهلًا بك في سوقنا</h2>
+ <p>حساب واحد للشراء والبيع في اليمن.<br>انشر منتجك أو عقارك، وسيراجعه مالك المنصة قبل ظهوره.</p>
+ <div class="tabs"><button class="${reg?"active":""}" onclick="showWelcome('register')">حساب جديد</button><button class="${!reg?"active":""}" onclick="showWelcome('login')">تسجيل الدخول</button></div>
+ <form class="form" onsubmit="auth(event)">
+ ${reg?`<label class="full">الاسم الكامل<input id="a-name" required placeholder="اسمك"></label>`:""}
+ <label class="full">البريد الإلكتروني<input id="a-email" type="email" required placeholder="name@email.com"></label>
+ <label class="full">كلمة المرور<input id="a-pass" type="password" minlength="6" required></label>
+ ${reg?`<label class="full">رقم الهاتف<input id="a-phone" inputmode="tel" required placeholder="7xxxxxxxx"></label>`:""}
+ <button class="btn primary full" type="submit">${reg?"إنشاء حسابي":"دخول"}</button>
+ </form>
+ ${reg?"":`<button class="btn full" style="width:100%;margin-top:9px" onclick="resetPassword()">نسيت كلمة المرور؟</button>`}<button class="btn full" style="width:100%;margin-top:9px" onclick="guest()">تصفح كزائر الآن</button>
+ <p class="meta" style="text-align:center">بإنشاء الحساب أنت توافق على <a href="terms.html">شروط الاستخدام</a> و<a href="privacy.html">سياسة الخصوصية</a><br>من غنيم سوفت · المهندس محمد غنيم 781250733</p></div>`;
+ $("welcome").classList.remove("hidden")}
+function guest(){state.guest=true;state.welcomed=true;save();$("welcome").classList.add("hidden");toast("أنت تتصفح كزائر؛ سجّل عند الشراء أو النشر")}
+function local_auth(e){e.preventDefault();const email=$("a-email").value.trim().toLowerCase();let u=state.users.find(x=>x.email===email);
+ if(authMode==="login"){if(!u)return toast("لا يوجد حساب بهذا البريد؛ أنشئ حسابًا جديدًا");if(u.pass!==$("a-pass").value)return toast("كلمة المرور غير صحيحة")}
+ else{if(u)return toast("هذا البريد مسجل؛ سجّل دخولك");
+  u={id:"u"+Date.now(),name:$("a-name").value.trim(),email,pass:$("a-pass").value,phone:$("a-phone").value.replace(/\D/g,"").slice(-9),role:email==="admin@ghoneim.soft"?"admin":"user"};state.users.push(u)}
+ state.session=u.id;state.guest=false;state.welcomed=true;save();$("welcome").classList.add("hidden");closeModal();render();toast(`أهلًا بك ${u.name}`)}
+function requireAuth(){if(currentUser())return true;showWelcome("register");toast("أنشئ حسابك أو سجّل دخولك أولًا");return false}
+
+function openSell(){if(!requireAuth())return;editingId=null;uploadedImages=[];$("preview").innerHTML="";$("sellForm").reset();$("f-phone").value=currentUser().phone||"";
+ if(state.draft&&Object.values(state.draft).some(Boolean)){Object.entries(state.draft).forEach(([k,v])=>{if($("f-"+k))$("f-"+k).value=v});toast("استعدنا مسودة إعلانك السابقة")}
+ $("sellTitle").textContent="انشر إعلانك";showView("sell")}
+async function compressImage(file){const url=URL.createObjectURL(file);const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});
+ const scale=Math.min(1,1000/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+ c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL("image/jpeg",0.72)}
+async function previewImages(e){const files=[...e.target.files].slice(0,8);if(!files.length)return;toast("جارٍ تجهيز الصور...");
+ try{uploadedImages=[];for(const f of files)uploadedImages.push(await compressImage(f));
+ renderPreview();toast(`تمت إضافة ${uploadedImages.length} صورة`)}
+ catch(err){toast("تعذر قراءة إحدى الصور؛ جرّب صورة أخرى")}}
+function renderPreview(){$("preview").innerHTML=uploadedImages.map((src,i)=>`<figure><img src="${src}" alt=""><button type="button" onclick="removeImage(${i})">×</button><figcaption>${i===0?"الصورة الرئيسية":"اضغط × للحذف"}</figcaption></figure>`).join("")}
+function removeImage(i){uploadedImages.splice(i,1);renderPreview()}
+function saveDraft(){if(editingId)return;const ids=["title","category","price","currency","city","area","condition","phone","negotiable","desc"];state.draft=Object.fromEntries(ids.map(k=>[k,$("f-"+k)?.value||""]));save()}
+function local_reportListing(id){const reason=prompt("ما سبب البلاغ؟ مثال: معلومات مضللة، سعر غير صحيح، محتوى مخالف");if(!reason)return;state.reports.unshift({id:"r"+Date.now(),listingId:id,reason,created:Date.now(),by:currentUser()?.name||"زائر"});save();toast("وصل بلاغك إلى إدارة سوقنا، شكرًا لك")}
+function sellerListings(id){const x=state.listings.find(v=>v.id===id);const list=state.listings.filter(v=>v.status==="approved"&&v.phone===x.phone);$("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>إعلانات ${esc(x.seller)}</h2><div class="grid">${list.map(card).join("")}</div>`}
+function toggleDark(){state.dark=!state.dark;document.body.classList.toggle("dark",state.dark);save()}
+function openNotices(){const u=currentUser();const list=state.notices.filter(n=>!u||!n.userId||n.userId===u.id);$("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>الإشعارات 🔔</h2>${list.length?list.map(n=>`<div class="notice"><strong>${esc(n.title)}</strong><br>${esc(n.text)}<br><span class="meta">${ago(n.created)}</span></div>`).join(""):`<div class="empty">لا توجد إشعارات بعد.</div>`}`;$("modal").classList.remove("hidden");state.notices.forEach(n=>n.read=true);save();render()}
+function openReports(){const list=state.reports;$("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>بلاغات المستخدمين</h2>${list.length?list.map(r=>{const x=state.listings.find(v=>v.id===r.listingId);return `<div class="notice"><strong>${esc(x?.title||"إعلان محذوف")}</strong><br>${esc(r.reason)}<br><span class="meta">من ${esc(r.by)} · ${ago(r.created)}</span></div>`}).join(""):`<div class="empty">لا توجد بلاغات.</div>`}`;$("modal").classList.remove("hidden")}
+function local_submitListing(e){e.preventDefault();const u=currentUser();if(!u)return requireAuth();
+ const phone=$("f-phone").value.replace(/\D/g,"").slice(-9);if(phone.length!==9)return toast("اكتب رقم هاتف يمني صحيحًا من 9 أرقام");
+ const data={title:$("f-title").value.trim(),category:$("f-category").value,price:Number($("f-price").value),currency:$("f-currency").value,city:$("f-city").value.trim(),area:$("f-area").value.trim(),condition:$("f-condition").value,phone,negotiable:$("f-negotiable").value,desc:$("f-desc").value.trim(),images:uploadedImages,status:"pending",note:""};
+ const backup=JSON.stringify(state);
+ if(editingId)Object.assign(state.listings.find(x=>x.id===editingId),data);
+ else state.listings.unshift({id:"l"+Date.now(),seller:u.name,sellerId:u.id,created:Date.now(),...data});
+ if(!save()){state=JSON.parse(backup);return}
+ state.draft=null;save();render();openMine();toast(uploadedImages.length?"وصل إعلانك وصوره إلى مالك المنصة للمراجعة":"وصل إعلانك للمراجعة؛ الصور تجعل البيع أسرع")}
+function listingRow(x,admin=false){return `<div class="mylist">${x.images?.[0]?`<img src="${x.images[0]}">`:`<div class="mythumb">${ICONS[x.category]||"📦"}</div>`}
+ <div><strong>${esc(x.title)}</strong><br><span class="status ${x.status}">${statusText(x.status)}</span>
+ <div class="meta">${money(x.price)} ${esc(x.currency)} · ${esc(x.city)} · ${x.images?.length||0} صورة${admin?"<br>البائع: "+esc(x.seller)+" · "+esc(x.phone):""}${x.note?"<br>ملاحظة المالك: "+esc(x.note):""}</div>
+ ${!admin?`<div class="actions"><button class="btn primary small" onclick="editListing('${x.id}')">✏️ تعديل</button>${x.status==="approved"&&!x.featured?`<button class="btn gold small" onclick="requestFeatured('${x.id}')">⭐ ميّز إعلاني</button>`:""}${x.featured?`<span class="status approved">⭐ مميز</span>`:""}${x.status==="approved"?`<button class="btn gold small" onclick="markSold('${x.id}')">✓ تم البيع</button>`:""}${x.status==="sold"?`<button class="btn small" onclick="relist('${x.id}')">إعادة للمراجعة</button>`:""}<button class="btn danger small" onclick="deleteMyListing('${x.id}')">حذف</button></div>`:""}
+ ${admin?`<div class="actions"><button class="btn primary small" onclick="moderate('${x.id}','approved')">موافقة ونشر</button><button class="btn small" onclick="moderate('${x.id}','needs_edit')">طلب تعديل</button><button class="btn danger small" onclick="moderate('${x.id}','rejected')">رفض</button><button class="btn gold small" onclick="toggleFeatured('${x.id}')">${x.featured?"إلغاء التمييز":"⭐ تمييز"}</button><button class="btn danger small" onclick="deleteListing('${x.id}')">حذف</button></div>`:""}
+ </div></div>`}
+function openMine(){if(!requireAuth())return;const u=currentUser();const list=state.listings.filter(x=>x.sellerId===u.id);
+ $("mine").innerHTML=list.length?list.map(x=>listingRow(x)).join(""):`<div class="empty">لا توجد إعلانات بعد.<br><button class="btn primary" onclick="openSell()">انشر أول إعلان</button></div>`;showView("mine")}
+function editListing(id){const x=state.listings.find(v=>v.id===id);editingId=id;uploadedImages=x.images||[];
+ ["title","category","price","currency","city","area","condition","phone","negotiable","desc"].forEach(k=>$("f-"+k).value=x[k]||"");
+ renderPreview();$("sellTitle").textContent="تعديل الإعلان وإعادة إرساله";showView("sell")}
+function openFav(){const list=state.listings.filter(x=>state.favorites.includes(x.id)&&x.status==="approved");
+ $("favGrid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">لا توجد عناصر في المفضلة بعد.<br>اضغط القلب على أي إعلان لحفظه هنا.</div>`;showView("fav")}
+function openProfile(){const u=currentUser();
+ if(!u){$("profileBox").innerHTML=`<div class="empty"><div class="avatar" style="margin:auto">؟</div><h2>أنت تتصفح كزائر</h2><p>أنشئ حسابًا للشراء والنشر ومتابعة إعلاناتك.</p><button class="btn primary" onclick="showWelcome('register')">إنشاء حساب</button> <button class="btn" onclick="showWelcome('login')">تسجيل الدخول</button></div>`}
+ else{const mine=state.listings.filter(x=>x.sellerId===u.id);
+ $("profileBox").innerHTML=`<div class="profilehead"><div class="avatar">${esc(u.name.trim()[0]||"س")}</div><div><h2 style="margin:0">${esc(u.name)}</h2><div class="meta">${esc(u.email)}<br><span dir="ltr">${esc(u.phone)}</span>${u.role==="admin"?" · مالك المنصة":""}</div></div></div>
+ <div class="stats"><div class="stat"><b>${mine.length}</b>إعلاناتي</div><div class="stat"><b>${mine.filter(x=>x.status==="approved").length}</b>منشورة</div><div class="stat"><b>${state.favorites.length}</b>المفضلة</div></div>
+ <div class="menu">
+ <button onclick="openSell()">＋ نشر إعلان جديد <span>‹</span></button>
+ <button onclick="openMine()">▦ إعلاناتي وحالتها <span>‹</span></button>
+ <button onclick="openFav()">♡ المفضلة <span>‹</span></button>
+ ${u.role==="admin"?`<button onclick="openAdmin()">🛡️ لوحة المالك ومراجعة الإعلانات <span>‹</span></button>`:`<button onclick="openAdmin()">🛡️ دخول مالك المنصة <span>‹</span></button>`}
+ <a class="btn" style="text-align:center" href="https://wa.me/967781250733" target="_blank" rel="noopener">تواصل مع إدارة سوقنا واتساب</a>
+ <button onclick="requestStore()">🏪 افتح متجرك في سوقنا <span>‹</span></button>
+ <button onclick="notifStatus()">🔔 حالة إشعارات جوالي <span>‹</span></button>
+ <button onclick="editProfile()">✏️ تعديل الاسم ورقم الهاتف <span>‹</span></button>
+ <button onclick="toggleDark()">🌙 الوضع الليلي / النهاري <span>‹</span></button>
+ <button onclick="openHelp()">🛡️ المساعدة ونصائح الأمان <span>‹</span></button>
+ <button onclick="deleteAccount()" style="color:#c62828">🗑️ حذف حسابي وبياناتي <span>‹</span></button><button onclick="logout()">تسجيل الخروج <span>‹</span></button></div>`}
+ showView("profile")}
+function local_editProfile(){const u=currentUser();const name=prompt("الاسم الكامل:",u.name);if(!name)return;const phone=prompt("رقم الهاتف:",u.phone);if(!phone)return;u.name=name.trim();u.phone=phone.replace(/\D/g,"").slice(-9);save();render();openProfile();toast("تم تحديث حسابك")}
+function openHelp(){$("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>المساعدة ونصائح الأمان</h2><div class="notice"><strong>قبل الشراء</strong><br>عاين المنتج أو العقار بنفسك، وتحقق من الأوراق والملكية، ولا ترسل عربونًا لشخص لا تعرفه.</div><div class="notice"><strong>عند النشر</strong><br>استخدم صورًا حقيقية وسعرًا واضحًا ووصفًا دقيقًا. الإعلانات المضللة قد تُرفض.</div><div class="notice"><strong>إدارة سوقنا</strong><br>المهندس محمد غنيم: <a href="tel:+967781250733" dir="ltr">+967 781 250 733</a></div>`;$("modal").classList.remove("hidden")}
+function local_logout(){state.session=null;state.guest=false;save();render();showWelcome("login")}
+function local_openAdmin(){const u=currentUser();
+ if(!u||u.role!=="admin"){$("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>لوحة مالك المنصة</h2><p>هذه اللوحة للمهندس محمد غنيم فقط. في النسخة التجريبية يمكنك الدخول للاطلاع على المراجعة.</p><div class="actions"><button class="btn primary" onclick="demoAdmin()">دخول المالك التجريبي</button></div><p class="meta">قبل الإطلاق الرسمي ستُحمى بصلاحيات قاعدة البيانات على السيرفر.</p>`;$("modal").classList.remove("hidden");return}
+ renderAdmin();showView("admin")}
+function demoAdmin(){let u=state.users.find(x=>x.email==="admin@ghoneim.soft");if(!u){u={id:"admin",name:"المهندس محمد غنيم",email:"admin@ghoneim.soft",pass:"demo",phone:"781250733",role:"admin"};state.users.push(u)}
+ state.session=u.id;state.welcomed=true;save();closeModal();render();renderAdmin();showView("admin")}
+function renderAdmin(){const f=$("adminFilter")?.value||"";const list=[...state.listings].filter(x=>!f||x.status===f).sort((a,b)=>(a.status==="pending"?0:1)-(b.status==="pending"?0:1)||b.created-a.created);
+ $("adminStats").innerHTML=`<div class="stat"><b>${list.filter(x=>x.status==="pending").length}</b>بانتظار المراجعة</div><div class="stat"><b>${list.filter(x=>x.status==="approved").length}</b>منشورة</div><div class="stat"><b>${state.users.length}</b>مستخدمون</div>`;
+ $("adminRows").innerHTML=list.map(x=>`<tr><td colspan="5" style="padding:0;border:0">${listingRow(x,true)}</td></tr>`).join("")}
+function local_toggleFeatured(id){const x=state.listings.find(v=>v.id===id);x.featured=!x.featured;save();render();renderAdmin();toast(x.featured?"أصبح الإعلان مميزًا":"أُلغي تمييز الإعلان")}
+function local_deleteListing(id){if(!confirm("حذف هذا الإعلان نهائيًا؟"))return;state.listings=state.listings.filter(x=>x.id!==id);save();render();renderAdmin();toast("تم حذف الإعلان")}
+function local_moderate(id,status){const x=state.listings.find(v=>v.id===id);let note="";
+ if(status!=="approved")note=prompt(status==="needs_edit"?"ما التعديل المطلوب من البائع؟":"سبب الرفض (اختياري):")||"";
+ x.status=status;x.note=note;state.notices.unshift({id:"n"+Date.now(),userId:x.sellerId,title:"تحديث حالة إعلانك",text:`${x.title}: ${statusText(status)}${note?" - "+note:""}`,created:Date.now(),read:false});save();render();renderAdmin();toast(status==="approved"?"تمت الموافقة ونشر الإعلان":status==="needs_edit"?"تم طلب التعديل من البائع":"تم رفض الإعلان")}
+
+
+/* ===== Souqna Cloud (Supabase) ===== */
+const SB_URL="https://ndfysvqimwgfuhsyvcqm.supabase.co";
+const SB_KEY="sb_publishable_j5pLi9OIWB0uTtJAYwtQ8Q_ZiSzRjVc";
+let cloudSession=null;try{cloudSession=JSON.parse(localStorage.getItem("souqna_auth")||"null")}catch(e){}
+let cloudCategories=[];
+function sbHeaders(extra={}){return{apikey:SB_KEY,Authorization:`Bearer ${cloudSession?.access_token||SB_KEY}`,"Content-Type":"application/json",...extra}}
+async function refreshSession(){if(!cloudSession?.refresh_token)return false;try{const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:cloudSession.refresh_token})});if(!r.ok)return false;saveCloudSession(await r.json());return true}catch(e){return false}}
+async function sbFetch(path,opts={},retried=false){const r=await fetch(SB_URL+path,{...opts,headers:sbHeaders(opts.headers||{})});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){d=t}if(r.status===401&&!retried&&cloudSession?.refresh_token&&await refreshSession())return sbFetch(path,opts,true);if(!r.ok)throw new Error(d?.msg||d?.message||d?.error_description||`خطأ ${r.status}`);return d}
+function saveCloudSession(v){cloudSession=v;if(v)localStorage.setItem("souqna_auth",JSON.stringify(v));else localStorage.removeItem("souqna_auth")}
+function mapListing(x){const cur={YER:"ر.ي",USD:"دولار",SAR:"ر.س"};return{id:x.id,sellerId:x.seller_id,seller:x.profiles?.full_name||"بائع سوقنا",sellerVerified:!!x.profiles?.is_verified,sellerJoined:x.profiles?.created_at,category:x.categories?.name_ar||"أخرى",categoryId:x.category_id,title:x.title,desc:x.description,price:Number(x.price),currency:cur[x.currency]||x.currency,city:x.city,area:x.area||"",condition:x.condition||"",phone:x.seller_phone,status:x.status,note:x.moderation_note||"",negotiable:x.negotiable?"yes":"no",featured:!!x.featured&&(!x.featured_until||new Date(x.featured_until)>new Date()),lat:x.lat,lng:x.lng,specs:x.specs||{},featuredUntil:x.featured_until,views:x.views||0,created:new Date(x.created_at).getTime(),images:(x.listing_images||[]).sort((a,b)=>a.sort_order-b.sort_order).map(i=>`${SB_URL}/storage/v1/object/public/listing-images/${i.storage_path}`)}}
+async function sbPublic(path){const r=await fetch(SB_URL+path,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});if(!r.ok)throw new Error('public '+r.status);return r.json()}
+function ratingText(id){const r=(state.ratings||[]).filter(x=>x.seller_id===id);if(!r.length)return "لا تقييمات بعد";return "⭐ "+(r.reduce((a,x)=>a+x.stars,0)/r.length).toFixed(1)+" ("+r.length+" تقييم)"}
+function storeBadge(id){const st=(state.stores||[]).find(x=>x.owner_id===id);return st?" · 🏪 "+esc(st.name||"متجر"):""}
+async function checkAlerts(){const u=currentUser();if(!u)return;
+ try{const searches=await sbFetch('/rest/v1/saved_searches?select=*');const seen=JSON.parse(localStorage.getItem("souqna_seen_matches")||"[]");let fresh=[];
+  searches.forEach(q=>{state.listings.filter(x=>x.status==="approved"&&x.sellerId!==u.id&&(!q.category||q.category==="الكل"||x.category===q.category)&&(!q.city||x.city===q.city)&&(!q.max_price||x.price<=q.max_price)).forEach(x=>{if(!seen.includes(x.id))fresh.push(x)})});
+  if(fresh.length&&seen.length){toast("🔔 إعلان جديد يطابق بحثك المحفوظ: "+fresh[0].title);navigator.vibrate&&navigator.vibrate(200)}
+  localStorage.setItem("souqna_seen_matches",JSON.stringify([...new Set([...seen,...fresh.map(x=>x.id)])].slice(-200)))}catch(e){}
+ const soon=state.listings.filter(x=>x.sellerId===u.id&&x.featured&&x.featuredUntil&&(new Date(x.featuredUntil)-Date.now())<86400000&&(new Date(x.featuredUntil)-Date.now())>0);
+ if(soon.length&&localStorage.getItem("souqna_feat_warn")!==new Date().toDateString()){localStorage.setItem("souqna_feat_warn",new Date().toDateString());toast("⭐ تمييز إعلانك «"+soon[0].title+"» ينتهي خلال يوم — جدّده من إعلاناتي")}
+ const pendingBuy=JSON.parse(localStorage.getItem("souqna_pending_buy")||"null");
+ if(pendingBuy&&Date.now()-pendingBuy.at>3600000&&!window._buyAsked){window._buyAsked=true;setTimeout(()=>{if(confirm("هل اشتريت «"+pendingBuy.title+"»؟ اضغط موافق إن تمت البيعة")){trackEvent('buyer_confirmed',pendingBuy.id);toast("مبروك 🎉 شكرًا لتأكيدك")}localStorage.removeItem("souqna_pending_buy")},1500)}
+}
+async function loadCloud(){
+ try{
+  cloudCategories=await sbFetch('/rest/v1/categories?select=*&order=sort_order');
+  const setRows=await sbFetch('/rest/v1/site_settings?select=*').catch(()=>[]);state.settings=Object.fromEntries(setRows.map(r=>[r.key,r.value]));applySettings();const rows=await sbFetch('/rest/v1/listings?select=*,categories(name_ar),profiles!listings_seller_id_fkey(full_name,is_verified,created_at),listing_images(storage_path,sort_order)&order=created_at.desc');
+  state.listings=rows.map(mapListing);state.ratings=await sbPublic('/rest/v1/ratings?select=seller_id,stars').catch(()=>[]);state.stores=await sbPublic('/rest/v1/stores?select=*&active=eq.true').catch(()=>[]);state.allProfiles=await sbPublic('/rest/v1/profiles?select=*&order=created_at.desc').catch(()=>state.allProfiles||[]);
+  if(cloudSession?.user){
+    const prof=await sbFetch(`/rest/v1/profiles?id=eq.${cloudSession.user.id}&select=*`);
+    if(prof[0]){const u={id:prof[0].id,name:prof[0].full_name,email:cloudSession.user.email,phone:prof[0].phone||"",role:prof[0].role};state.users=[u];state.session=u.id;state.welcomed=true}
+    const fav=await sbFetch('/rest/v1/favorites?select=listing_id').catch(()=>[]);state.favorites=fav.map(x=>x.listing_id);
+    const notes=await sbFetch('/rest/v1/notices?select=*&order=created_at.desc').catch(()=>[]);state.notices=notes.map(n=>({id:n.id,userId:n.user_id,title:n.title,text:n.body,read:n.is_read,created:new Date(n.created_at).getTime()}));
+    if(currentUser()?.role==="admin"){state.allProfiles=await sbPublic('/rest/v1/profiles?select=*&order=created_at.desc').catch(()=>state.allProfiles||[]);state.analytics=await sbFetch('/rest/v1/analytics_events?select=*&order=created_at.desc&limit=1000').catch(()=>[]);const reps=await sbFetch('/rest/v1/reports?select=*&order=created_at.desc').catch(()=>[]);state.featuredRequests=await sbFetch('/rest/v1/featured_requests?select=*,listings(title),profiles(full_name,phone)&order=created_at.desc').catch(()=>[]);state.reports=reps.map(r=>({id:r.id,listingId:r.listing_id,reason:r.reason,by:"مستخدم",created:new Date(r.created_at).getTime()}))}
+  }
+  if(cloudSession?.user){state.conversations=await sbFetch('/rest/v1/conversations?select=*,listings(title),profiles!conversations_buyer_id_fkey(full_name),seller:profiles!conversations_seller_id_fkey(full_name)&order=created_at.desc').catch(()=>[]);const msgs=await sbFetch('/rest/v1/messages?select=id,conversation_id,sender_id,is_read').catch(()=>[]);state.unreadMessages=msgs.filter(m=>!m.is_read&&m.sender_id!==currentUser()?.id).length}
+  save();render();updateChatBadges();registerDeviceToken();checkAlerts();
+  if(currentUser()?.role==="admin"){const soldIds=state.listings.filter(x=>x.status==="sold").map(x=>x.id);const seen=JSON.parse(localStorage.getItem("souqna_seen_sales")||"null");if(seen){const fresh=soldIds.filter(id=>!seen.includes(id));if(fresh.length){const x=state.listings.find(v=>v.id===fresh[0]);toast(`🎉 بيعة جديدة في سوقنا: ${x.title} بسعر ${money(x.price)} ${x.currency}`);navigator.vibrate&&navigator.vibrate([200,100,200]);if(window.Notification&&Notification.permission==="granted")new Notification("🎉 بيعة جديدة في سوقنا",{body:`${x.title} — ${money(x.price)} ${x.currency}`})}}localStorage.setItem("souqna_seen_sales",JSON.stringify(soldIds))}
+  const deep=new URLSearchParams(location.search).get("listing");if(deep&&state.listings.some(x=>x.id===deep)&&!window._deepOpened){window._deepOpened=true;details(deep)}
+ }catch(e){console.warn("cloud load",e);save();render()}
+}
+async function auth(e){e.preventDefault();const email=$("a-email").value.trim().toLowerCase(),pass=$("a-pass").value;
+ try{
+  if(authMode==="register"){
+   const d=await sbFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email,password:pass,data:{full_name:$("a-name").value.trim(),phone:$("a-phone").value.replace(/\D/g,"").slice(-9)}})});
+   if(!d.access_token){toast("تم إنشاء الحساب؛ أكّد بريدك الإلكتروني ثم سجّل الدخول");showWelcome('login');return}
+   saveCloudSession(d);
+  }else{
+   const d=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pass})});saveCloudSession(d);
+  }
+  state.guest=false;state.welcomed=true;$("welcome").classList.add("hidden");await loadCloud();toast(`أهلًا بك ${currentUser()?.name||""}`);
+ }catch(err){toast(err.message)}
+}
+async function submitListing(e){e.preventDefault();const u=currentUser();if(!u||!cloudSession)return requireAuth();
+ const phone=$("f-phone").value.replace(/\D/g,"").slice(-9);if(phone.length!==9)return toast("اكتب رقم هاتف يمني صحيحًا من 9 أرقام");
+ if(!cloudCategories.length)await loadCloud();
+ const cat=cloudCategories.find(c=>c.name_ar===$("f-category").value);if(!cat)return toast("تعذر الاتصال بالسيرفر؛ تحقق من الإنترنت");
+ const cur={"ر.ي":"YER","دولار":"USD","ر.س":"SAR"}[$("f-currency").value];
+ const payload={seller_id:u.id,category_id:cat.id,title:$("f-title").value.trim(),description:$("f-desc").value.trim(),price:Number($("f-price").value),currency:cur,city:$("f-city").value.trim(),area:$("f-area").value.trim(),condition:$("f-condition").value,seller_phone:phone,negotiable:$("f-negotiable").value==="yes",status:"pending",moderation_note:null,lat:window._gps?.lat||null,lng:window._gps?.lng||null,specs:collectSpecs()};
+ try{toast("جارٍ إرسال الإعلان إلى السيرفر...");
+  let row;
+  if(editingId){row=(await sbFetch(`/rest/v1/listings?id=eq.${editingId}`,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(payload)}))[0]}
+  else row=(await sbFetch('/rest/v1/listings',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(payload)}))[0];
+  for(let i=0;i<uploadedImages.length;i++){
+   if(!uploadedImages[i].startsWith('data:'))continue;
+   const blob=await(await fetch(uploadedImages[i])).blob();const path=`${u.id}/${row.id}/${Date.now()}-${i}.jpg`;
+   await sbFetch(`/storage/v1/object/listing-images/${path}`,{method:'POST',headers:{"Content-Type":"image/jpeg","x-upsert":"true"},body:blob});
+   await sbFetch('/rest/v1/listing_images',{method:'POST',body:JSON.stringify({listing_id:row.id,storage_path:path,sort_order:i})});
+  }
+  if(u.role!=="admin")await sbFetch('/rest/v1/notices',{method:'POST',body:JSON.stringify({user_id:"1819a3e1-014b-4652-8633-2b33d184d0c0",title:"🔔 إعلان جديد بانتظار المراجعة",body:payload.title+" — "+money(payload.price)+" ر.ي · "+payload.city+" · البائع "+u.name+" "+phone})}).catch(()=>{});
+  state.draft=null;await loadCloud();openMine();toast("وصل إعلانك إلى مالك سوقنا على السيرفر للمراجعة");
+ }catch(err){toast("تعذر الإرسال: "+err.message)}
+}
+async function moderate(id,status){const x=state.listings.find(v=>v.id===id);let note="";
+ if(status!=="approved")note=prompt(status==="needs_edit"?"ما التعديل المطلوب من البائع؟":"سبب الرفض (اختياري):")||"";
+ try{await sbFetch(`/rest/v1/listings?id=eq.${id}`,{method:'PATCH',body:JSON.stringify({status,moderation_note:note||null,moderated_by:currentUser().id,moderated_at:new Date().toISOString()})});
+  if(x.sellerId)await sbFetch('/rest/v1/notices',{method:'POST',body:JSON.stringify({user_id:x.sellerId,title:"تحديث حالة إعلانك",body:`${x.title}: ${statusText(status)}${note?" - "+note:""}`})}).catch(()=>{});
+  await loadCloud();renderAdmin();toast(status==="approved"?"تمت الموافقة ونشر الإعلان على السيرفر":status==="needs_edit"?"تم طلب التعديل":"تم رفض الإعلان");
+ }catch(err){toast(err.message)}}
+async function toggleFeatured(id){const x=state.listings.find(v=>v.id===id);try{await sbFetch(`/rest/v1/listings?id=eq.${id}`,{method:'PATCH',body:JSON.stringify({featured:!x.featured})});await loadCloud();renderAdmin()}catch(e){toast(e.message)}}
+async function deleteListing(id){if(!confirm("حذف هذا الإعلان نهائيًا؟"))return;try{await sbFetch(`/rest/v1/listings?id=eq.${id}`,{method:'DELETE'});await loadCloud();renderAdmin();toast("تم حذف الإعلان")}catch(e){toast(e.message)}}
+async function toggleFav(id){const has=state.favorites.includes(id);state.favorites=has?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();render();
+ if(cloudSession&&currentUser()){try{if(has)await sbFetch(`/rest/v1/favorites?user_id=eq.${currentUser().id}&listing_id=eq.${id}`,{method:'DELETE'});else await sbFetch('/rest/v1/favorites',{method:'POST',body:JSON.stringify({user_id:currentUser().id,listing_id:id})})}catch(e){}}
+ if(!$("view-fav").classList.contains("hidden"))openFav()}
+function reportListing(id){$("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>الإبلاغ عن الإعلان</h2><p class="meta">سيصل بلاغك إلى إدارة سوقنا لمراجعته.</p><form onsubmit="submitReport(event,'${id}')"><label>سبب البلاغ<select id="reportReason"><option>معلومات مضللة</option><option>سعر غير صحيح</option><option>محتوى مخالف</option><option>احتيال أو نصب</option><option>سبب آخر</option></select></label><label>تفاصيل إضافية (اختياري)<textarea id="reportText" rows="3" placeholder="اكتب التفاصيل هنا"></textarea></label><button class="btn danger" style="width:100%">إرسال البلاغ</button></form>`;$("modal").classList.remove("hidden")}
+async function submitReport(e,id){e.preventDefault();const reason=$("reportReason").value+($("reportText").value.trim()?" — "+$("reportText").value.trim():"");try{await sbFetch('/rest/v1/reports',{method:'POST',body:JSON.stringify({listing_id:id,reporter_id:currentUser()?.id||null,reason})});closeModal();toast("وصل بلاغك إلى إدارة سوقنا، شكرًا لك")}catch(err){toast(err.message)}}
+async function editProfile(){const u=currentUser();const name=prompt("الاسم الكامل:",u.name);if(!name)return;const phone=prompt("رقم الهاتف:",u.phone);if(!phone)return;
+ try{await sbFetch(`/rest/v1/profiles?id=eq.${u.id}`,{method:'PATCH',body:JSON.stringify({full_name:name.trim(),phone:phone.replace(/\D/g,"").slice(-9)})});await loadCloud();openProfile();toast("تم تحديث حسابك على السيرفر")}catch(e){toast(e.message)}}
+function logout(){saveCloudSession(null);state.session=null;state.users=[];state.guest=false;save();render();showWelcome("login")}
+function openAdmin(){const u=currentUser();if(!u||u.role!=="admin"){$("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>لوحة مالك المنصة</h2><p>هذه اللوحة محمية على السيرفر وخاصة بحساب المالك فقط.</p><p class="meta">إذا كنت المهندس محمد غنيم، سجّل دخولك بحسابك الذي عيّنّاه مالكًا.</p><div class="actions"><button class="btn primary" onclick="closeModal();showWelcome('login')">تسجيل دخول المالك</button></div>`;$("modal").classList.remove("hidden");return}renderAdmin();showView("admin")}
+
+
+/* ===== Owner dashboard v2 ===== */
+let adminTab="overview";
+function setAdminTab(t){adminTab=t;renderAdmin()}
+function countBy(list,key){const m={};list.forEach(x=>m[x[key]||"غير محدد"]=(m[x[key]||"غير محدد"]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function bars(entries){const max=Math.max(1,...entries.map(x=>x[1]));return entries.length?entries.map(([k,v])=>`<div class="barrow"><span>${esc(k)}</span><div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div><strong>${v}</strong></div>`).join(""):'<p class="meta">لا توجد بيانات بعد.</p>'}
+function renderAdmin(){
+ const tabs=[["overview","نظرة عامة"],["review","المراجعة"],["listings","كل الإعلانات"],["users","المستخدمون"],["reports","البلاغات"],["revenue","💰 طلبات التمييز"],["analytics","التقارير"],["settings","الإعدادات"],["backup","النسخ الاحتياطي"]];
+ const pending=state.listings.filter(x=>x.status==="pending");
+ $("adminTabs").innerHTML=tabs.map(([k,label])=>`<button class="${adminTab===k?"active":""}" onclick="setAdminTab('${k}')">${label}${k==="review"&&pending.length?` (${pending.length})`:""}${k==="reports"&&state.reports.length?` (${state.reports.length})`:""}</button>`).join("");
+ if(adminTab==="overview"){
+  const approved=state.listings.filter(x=>x.status==="approved"),featured=state.listings.filter(x=>x.featured);
+  $("adminContent").innerHTML=`<div class="kpis">
+   <div class="kpi"><b>${state.allProfiles?.length||state.users.length}</b><span>المستخدمون</span></div>
+   <div class="kpi"><b>${state.listings.length}</b><span>كل الإعلانات</span></div>
+   <div class="kpi"><b>${pending.length}</b><span>بانتظار المراجعة</span></div>
+   <div class="kpi"><b>${approved.length}</b><span>منشورة</span></div>
+   <div class="kpi"><b>${featured.length}</b><span>مميزة ⭐</span></div>
+   <div class="kpi"><b>${state.reports.length}</b><span>البلاغات</span></div>
+   <div class="kpi"><b>${state.listings.reduce((a,x)=>a+(x.views||0),0)}</b><span>المشاهدات</span></div>
+   <div class="kpi"><b>${state.listings.reduce((a,x)=>a+(x.images?.length||0),0)}</b><span>الصور المرفوعة</span></div></div>
+   <h3>أرقام آخر 7 أيام</h3><div class="kpis">
+ <div class="kpi"><b>${(state.allProfiles||[]).filter(u=>Date.now()-new Date(u.created_at)<604800000).length}</b><span>مستخدمون جدد</span></div>
+ <div class="kpi"><b>${state.listings.filter(x=>Date.now()-x.created<604800000).length}</b><span>إعلانات جديدة</span></div>
+ <div class="kpi"><b>${pending.length}</b><span>بانتظار المراجعة</span></div>
+ <div class="kpi"><b>${(state.analytics||[]).filter(e=>e.event_type==="whatsapp_click"&&Date.now()-new Date(e.created_at)<604800000).length}</b><span>نقرات واتساب</span></div>
+ <div class="kpi"><b>${new Set(state.listings.filter(x=>Date.now()-x.created<604800000).map(x=>x.sellerId)).size}</b><span>بائعون نشطون</span></div>
+ <div class="kpi"><b>${(state.analytics||[]).filter(e=>e.event_type==="listing_view"&&Date.now()-new Date(e.created_at)<604800000).length}</b><span>مشاهدات مسجلة</span></div></div>
+ <h3>الإعلانات حسب القسم</h3>${bars(countBy(state.listings,"category"))}
+   ${adminTab==="analytics"?analyticsHtml():""}
+ ${adminTab==="settings"?settingsHtml():""}
+ ${adminTab==="backup"?backupHtml():""}
+ <h3>الإعلانات حسب المحافظة</h3>${bars(countBy(state.listings,"city"))}
+   <h3>أحدث الإعلانات</h3>${[...state.listings].sort((a,b)=>b.created-a.created).slice(0,5).map(x=>listingRow(x,true)).join("")||'<div class="empty">لا توجد إعلانات بعد.</div>'}`;
+ }else if(adminTab==="review"){
+  $("adminContent").innerHTML=pending.length?pending.map(x=>listingRow(x,true)).join(""):'<div class="empty">🎉 لا توجد إعلانات بانتظار المراجعة.</div>';
+ }else if(adminTab==="listings"){
+  $("adminContent").innerHTML=`<div class="filters"><input id="adminSearch" placeholder="ابحث بعنوان الإعلان أو البائع أو المدينة" oninput="renderAdminList()"><select id="adminFilter" onchange="renderAdminList()"><option value="">كل الحالات</option><option value="pending">بانتظار المراجعة</option><option value="approved">منشورة</option><option value="needs_edit">تحتاج تعديلًا</option><option value="rejected">مرفوضة</option></select></div><div id="adminList"></div>`;
+  renderAdminList();
+ }else if(adminTab==="users"){
+  const users=state.allProfiles||[];
+  $("adminContent").innerHTML=users.length?users.map(u=>{const mine=state.listings.filter(x=>x.sellerId===u.id);return `<div class="userrow"><div><strong>${esc(u.full_name)}</strong> ${u.role==="admin"?'👑 مالك':""} ${u.is_verified?'✓ موثّق':""} ${u.is_banned?'🚫 محظور':""}<div class="meta"><span dir="ltr">${esc(u.phone||"")}</span> · ${mine.length} إعلان · انضم ${ago(new Date(u.created_at).getTime())}</div></div>${u.role!=="admin"?`<button class="btn ${u.is_banned?"primary":"danger"} small" onclick="toggleBan('${u.id}',${!!u.is_banned})">${u.is_banned?"إلغاء الحظر":"حظر"}</button> <button class="btn gold small" onclick="toggleVerify('${u.id}',${!!u.is_verified})">${u.is_verified?"إلغاء التوثيق":"✓ توثيق"}</button>`:""}</div>`}).join(""):'<div class="empty">لا يوجد مستخدمون بعد.</div>';
+ }else if(adminTab==="revenue"){
+  const reqs=state.featuredRequests||[];const paid=reqs.filter(r=>r.status==="approved");
+  $("adminContent").innerHTML=`<div class="kpis"><div class="kpi"><b>${reqs.filter(r=>r.status==="pending").length}</b><span>طلبات بانتظار الدفع</span></div><div class="kpi"><b>${paid.length}</b><span>طلبات مفعّلة</span></div><div class="kpi"><b>${money(paid.reduce((a,r)=>a+Number(r.amount||0),0))}</b><span>دخل التمييز (ر.ي)</span></div></div>`+(reqs.length?reqs.map(r=>`<div class="notice"><strong>⭐ ${esc(r.listings?.title||"إعلان")}</strong><br>البائع: ${esc(r.profiles?.full_name||"")} · <span dir="ltr">${esc(r.profiles?.phone||"")}</span><br>المدة: ${r.days} أيام · المبلغ: ${money(r.amount)} ر.ي · الحالة: ${r.status==="pending"?"بانتظار الدفع":r.status==="approved"?"مفعّل ✅":"مرفوض"}<br><span class="meta">${ago(new Date(r.created_at).getTime())}</span>${r.status==="pending"?`<div class="actions"><button class="btn primary small" onclick="approveFeatured('${r.id}','${r.listing_id}')">تأكيد الدفع وتفعيل ⭐</button><button class="btn danger small" onclick="rejectFeatured('${r.id}')">رفض</button><a class="btn small" target="_blank" href="https://wa.me/967${esc(r.profiles?.phone||"")}">واتساب البائع</a></div>`:""}</div>`).join(""):'<div class="empty">لا توجد طلبات تمييز بعد. عندما يطلب بائع تمييز إعلانه سيظهر هنا.</div>');
+ }else if(adminTab==="analytics"){$("adminContent").innerHTML=analyticsHtml();
+ }else if(adminTab==="settings"){$("adminContent").innerHTML=settingsHtml();
+ }else if(adminTab==="backup"){$("adminContent").innerHTML=backupHtml();
+ }else{
+  $("adminContent").innerHTML=state.reports.length?state.reports.map(r=>{const x=state.listings.find(v=>v.id===r.listingId);return `<div class="notice"><strong>${esc(x?.title||"إعلان محذوف")}</strong><br>${esc(r.reason)}<br><span class="meta">${ago(r.created)}</span>${x?`<div class="actions"><button class="btn small" onclick="details('${x.id}')">عرض الإعلان</button><button class="btn danger small" onclick="deleteListing('${x.id}')">حذف الإعلان</button></div>`:""}</div>`}).join(""):'<div class="empty">لا توجد بلاغات.</div>';
+ }
+}
+function renderAdminList(){const q=($("adminSearch")?.value||"").trim(),f=$("adminFilter")?.value||"";
+ const list=state.listings.filter(x=>(!f||x.status===f)&&(!q||JSON.stringify(x).includes(q))).sort((a,b)=>b.created-a.created);
+ $("adminList").innerHTML=list.length?list.map(x=>listingRow(x,true)).join(""):'<div class="empty">لا توجد إعلانات مطابقة.</div>'}
+async function toggleBan(id,banned){if(!confirm(banned?"إلغاء حظر هذا المستخدم؟":"حظر هذا المستخدم من نشر إعلانات جديدة؟"))return;
+ try{await sbFetch(`/rest/v1/profiles?id=eq.${id}`,{method:'PATCH',body:JSON.stringify({is_banned:!banned})});await loadCloud();renderAdmin();toast(banned?"تم إلغاء الحظر":"تم حظر المستخدم")}catch(e){toast(e.message)}}
+
+
+/* ===== Chat, seller page, analytics ===== */
+async function trackEvent(type,listingId){try{await sbFetch('/rest/v1/analytics_events',{method:'POST',body:JSON.stringify({user_id:currentUser()?.id||null,listing_id:listingId||null,event_type:type})})}catch(e){}}
+const _details=details;details=function(id){_details(id);trackEvent('listing_view',id);sbFetch('/rest/v1/rpc/increment_listing_views',{method:'POST',body:JSON.stringify({p_listing_id:id})}).catch(()=>{})};
+async function startChat(listingId){if(!requireAuth())return;const x=state.listings.find(v=>v.id===listingId);if(x.sellerId===currentUser().id)return toast("هذا إعلانك أنت");
+ try{let conv=(await sbFetch(`/rest/v1/conversations?listing_id=eq.${listingId}&buyer_id=eq.${currentUser().id}&select=*`))[0];
+ if(!conv)conv=(await sbFetch('/rest/v1/conversations',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({listing_id:listingId,buyer_id:currentUser().id,seller_id:x.sellerId})}))[0];
+ openConversation(conv.id,x.title)}catch(e){toast(e.message)}}
+async function openInbox(){if(!requireAuth())return;await loadCloud();const list=state.conversations||[];
+ $("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>رسائلي 💬</h2><div class="actions"><button class="btn gold" onclick="enableMessageAlerts()">🔔 تفعيل تنبيه الرسائل</button></div>${list.length?list.map(c=>`<div class="notice" onclick="openConversation('${c.id}','${esc(c.listings?.title||"إعلان")}')" style="cursor:pointer"><strong>${esc(c.listings?.title||"إعلان")}</strong><br><span class="meta">مع ${esc(c.buyer_id===currentUser().id?(c.seller?.full_name||"البائع"):(c.profiles?.full_name||"المشتري"))} · ${ago(new Date(c.created_at).getTime())}</span></div>`).join(""):'<div class="empty">لا توجد محادثات بعد. افتح أي إعلان واضغط «محادثة داخل سوقنا».</div>'}`;
+ $("modal").classList.remove("hidden")}
+async function openConversation(id,title){const msgs=await sbFetch(`/rest/v1/messages?conversation_id=eq.${id}&select=*&order=created_at.asc`).catch(()=>[]);
+ await sbFetch(`/rest/v1/messages?conversation_id=eq.${id}&sender_id=neq.${currentUser().id}`,{method:'PATCH',body:JSON.stringify({is_read:true})}).catch(()=>{});
+ $("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>💬 ${esc(title)}</h2>
+ <div style="display:grid;gap:8px;max-height:50vh;overflow:auto;padding:4px">${msgs.length?msgs.map(m=>`<div style="justify-self:${m.sender_id===currentUser().id?"start":"end"};background:${m.sender_id===currentUser().id?"var(--blue)":"var(--sky)"};color:${m.sender_id===currentUser().id?"#fff":"var(--ink)"};padding:10px 13px;border-radius:16px;max-width:82%">${esc(m.body)}<div style="font-size:11px;opacity:.75">${ago(new Date(m.created_at).getTime())}</div></div>`).join(""):'<div class="empty">ابدأ المحادثة بسؤال البائع عن المنتج.</div>'}</div>
+ <form class="actions" onsubmit="sendMessage(event,'${id}','${esc(title)}')"><input id="chatText" required maxlength="2000" placeholder="اكتب رسالتك..." style="flex:1"><button class="btn primary" type="submit">إرسال</button></form>
+ <p class="meta">لا ترسل عربونًا قبل المعاينة والتحقق من البائع والسلعة.</p>`;
+ $("modal").classList.remove("hidden")}
+async function sendMessage(e,id,title){e.preventDefault();const body=$("chatText").value.trim();if(!body)return;
+ try{await sbFetch('/rest/v1/messages',{method:'POST',body:JSON.stringify({conversation_id:id,sender_id:currentUser().id,body})});openConversation(id,title)}catch(err){toast(err.message)}}
+function sellerListings(id){const x=state.listings.find(v=>v.id===id);const list=state.listings.filter(v=>v.status==="approved"&&v.sellerId===x.sellerId);
+ $("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><div class="profilehead"><div class="avatar">${esc(x.seller.trim()[0]||"ب")}</div><div><h2 style="margin:0">${esc(x.seller)} ${x.sellerVerified?"✓":""}</h2><div class="meta">${x.sellerVerified?"بائع موثّق في سوقنا":"بائع في سوقنا"}${x.sellerJoined?" · انضم "+ago(new Date(x.sellerJoined).getTime()):""}<br>${list.length} إعلان منشور<br>${ratingText(x.sellerId)}${storeBadge(x.sellerId)}</div></div></div><div class="actions"><a class="btn gold" href="https://wa.me/967${x.phone}" target="_blank" rel="noopener" onclick="trackEvent('whatsapp_click','${x.id}')">واتساب البائع</a></div><h3>إعلانات البائع</h3><div class="grid">${list.map(card).join("")}</div>`}
+async function toggleVerify(id,verified){try{await sbFetch(`/rest/v1/profiles?id=eq.${id}`,{method:'PATCH',body:JSON.stringify({is_verified:!verified})});await loadCloud();renderAdmin();toast(verified?"أُلغي توثيق البائع":"تم توثيق البائع ✓")}catch(e){toast(e.message)}}
+
+
+/* ===== Reports, settings, backup ===== */
+function applySettings(){const st=state.settings||{};const a=$("announcement");if(a){a.textContent=st.announcement||"";a.classList.toggle("hidden",!st.announcement)}}
+function downloadFile(name,content,type="text/plain"){if(window.SouqnaAndroid&&SouqnaAndroid.saveFile){const r=SouqnaAndroid.saveFile(name,content);toast(r==="ok"?"حُفظ الملف في مجلد التنزيلات ✅":"تعذّر الحفظ: "+r);return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function csv(rows){return rows.map(r=>r.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n")}
+function exportListings(){downloadFile("souqna-listings.csv",csv([["العنوان","القسم","السعر","العملة","المحافظة","الحي","الحالة","البائع","الهاتف","المشاهدات","مميز","تاريخ الإنشاء"],...state.listings.map(x=>[x.title,x.category,x.price,x.currency,x.city,x.area,x.status,x.seller,x.phone,x.views,x.featured,new Date(x.created).toISOString()])]),"text/csv")}
+function exportUsers(){downloadFile("souqna-users.csv",csv([["الاسم","الهاتف","الدور","موثق","محظور","تاريخ الانضمام"],...(state.allProfiles||[]).map(u=>[u.full_name,u.phone,u.role,u.is_verified,u.is_banned,u.created_at])]),"text/csv")}
+function exportAnalytics(){downloadFile("souqna-analytics.csv",csv([["الحدث","الإعلان","المستخدم","التاريخ"],...(state.analytics||[]).map(e=>[e.event_type,e.listing_id,e.user_id,e.created_at])]),"text/csv")}
+function analyticsHtml(){const week=Date.now()-604800000;const ev=state.analytics||[];
+ const by=(arr,key)=>Object.entries(arr.reduce((o,x)=>{const k=typeof key==="function"?key(x):x[key];o[k]=(o[k]||0)+1;return o},{})).sort((a,b)=>b[1]-a[1]);
+ const table=(title,rows)=>`<h3>${title}</h3><div class="report">${rows.length?rows.map(([k,v])=>`<div><span>${esc(k)}</span><b>${v}</b></div>`).join(""):"لا بيانات"}</div>`;
+ const sales=state.listings.filter(x=>x.status==="sold");const salesTotal=sales.reduce((a,x)=>a+Number(x.price||0),0);
+ return `<h3>💰 تقرير المبيعات</h3><div class="kpis"><div class="kpi"><b>${sales.length}</b><span>بيعة مسجلة</span></div><div class="kpi"><b>${money(salesTotal)}</b><span>مجموع قيمة المبيعات ر.ي</span></div></div><div class="report">${sales.length?sales.map(x=>`<div><span>${esc(x.title)} · ${esc(x.seller)} · ${esc(x.city)}</span><b>${money(x.price)} ${esc(x.currency)}</b></div>`).join(""):"لا مبيعات مسجلة بعد. تُسجَّل البيعة عندما يعلّم البائع إعلانه «تم البيع»."}</div><h3>📊 تقارير المنصة</h3><div class="kpis">
+ <div class="kpi"><b>${ev.filter(e=>e.event_type==="whatsapp_click"&&new Date(e.created_at)>week).length}</b><span>نقرات واتساب (7 أيام)</span></div>
+ <div class="kpi"><b>${ev.filter(e=>e.event_type==="listing_view"&&new Date(e.created_at)>week).length}</b><span>مشاهدات (7 أيام)</span></div>
+ <div class="kpi"><b>${state.listings.filter(x=>x.status==="approved").length}</b><span>إعلانات منشورة</span></div>
+ <div class="kpi"><b>${state.listings.filter(x=>x.status==="pending").length}</b><span>بانتظار المراجعة</span></div><div class="kpi"><b>${ev.filter(e=>e.event_type==="apk_download").length}</b><span>📱 تنزيلات التطبيق من الموقع</span></div></div>
+ <div class="actions"><button class="btn primary" onclick="exportListings()">تصدير الإعلانات CSV</button><button class="btn ghost" onclick="exportUsers()">تصدير المستخدمين CSV</button><button class="btn ghost" onclick="exportAnalytics()">تصدير القياس CSV</button></div>
+ ${table("حسب الحالة",by(state.listings,"status"))}${table("حسب القسم",by(state.listings,"category"))}${table("حسب المحافظة",by(state.listings,"city"))}
+ <h3>أكثر الإعلانات مشاهدة</h3><div class="report">${[...state.listings].sort((a,b)=>b.views-a.views).slice(0,10).map(x=>`<div><span>${esc(x.title)}</span><b>${x.views} 👁</b></div>`).join("")||"لا إعلانات"}</div>`}
+function settingsHtml(){const st=state.settings||{};return `<h3>⚙️ إعدادات المنصة</h3>
+ <form class="form" onsubmit="saveSettings(event)">
+ <label>شريط إعلان أعلى الموقع<input id="set-announcement" value="${esc(st.announcement||"")}" placeholder="مثال: النشر مجاني لأول 50 بائعًا"></label>
+ <div class="two"><label>رقم دعم واتساب<input id="set-support" value="${esc(st.support_phone||"781250733")}"></label>
+ <label>سعر الإعلان المميز (ريال)<input id="set-featured" type="number" value="${Number(st.featured_price||5000)}"></label></div>
+ <div class="two"><label>أقصى صور للإعلان<input id="set-maximages" type="number" min="1" max="12" value="${Number(st.max_images||8)}"></label>
+ <label>التسجيل مفتوح؟<select id="set-registration"><option value="true" ${st.registration_open!==false?"selected":""}>مفتوح</option><option value="false" ${st.registration_open===false?"selected":""}>مغلق مؤقتًا</option></select></label></div>
+ <label>ملاحظة المراجعة<input id="set-review" value="${esc(st.review_note||"")}"></label>
+ <button class="btn primary" type="submit">حفظ الإعدادات</button></form>
+ <p class="meta">تُحفظ الإعدادات على السيرفر وتظهر في الموقع والتطبيق.</p>
+ <h3>📣 إشعار لجميع المستخدمين</h3>
+ <form class="form" onsubmit="sendBroadcast(event)">
+ <label>عنوان الإشعار<input id="bc-title" required value="سوقنا"></label>
+ <label>نص الإشعار<input id="bc-body" required placeholder="مثال: هل لديك شيء تريد بيعه؟ انشره الآن مجانًا"></label>
+ <button class="btn gold" type="submit">إرسال لجميع الأجهزة 📣</button></form>
+ <p class="meta">يصل لمن ثبّت التطبيق وفعّل الإشعارات.</p>`}
+async function saveSettings(e){e.preventDefault();const vals={announcement:$("set-announcement").value.trim(),support_phone:$("set-support").value.trim(),featured_price:Number($("set-featured").value||0),max_images:Number($("set-maximages").value||8),registration_open:$("set-registration").value==="true",review_note:$("set-review").value.trim()};
+ try{for(const [key,value] of Object.entries(vals))await sbFetch('/rest/v1/site_settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({key,value,updated_at:new Date().toISOString()})});
+ state.settings=vals;applySettings();toast("حُفظت إعدادات المنصة ✓")}catch(err){toast(err.message)}}
+function backupHtml(){return `<h3>💾 النسخ الاحتياطي</h3>
+ <p>نزّل نسخة كاملة من بيانات المنصة بصيغة JSON: المستخدمون والإعلانات والصور والبلاغات والإعدادات والقياس. احفظ الملف في مكان آمن ولا تشاركه، لأنه يحتوي أرقام هواتف المستخدمين.</p>
+ <div class="actions"><button class="btn primary" onclick="downloadBackup()">تنزيل نسخة احتياطية الآن</button><button class="btn ghost" onclick="exportListings()">نسخة إعلانات CSV</button></div>
+ <h3>جدول مقترح</h3><div class="report"><div><span>يوميًا عند كثرة الإعلانات</span><b>نسخة JSON</b></div><div><span>أسبوعيًا</span><b>نسخة + تقارير CSV</b></div><div><span>قبل أي تعديل كبير</span><b>نسخة كاملة</b></div></div>
+ <p class="meta">صور الإعلانات مخزنة على Supabase؛ النسخة تحفظ روابطها وبياناتها. عند نمو المنصة نفعّل نسخًا تلقائيًا مجدولًا وخطة مدفوعة عند الحاجة.</p>`}
+async function downloadBackup(){try{toast("جارٍ تجهيز النسخة الاحتياطية...");
+ const tables=["profiles","categories","listings","listing_images","favorites","reports","notices","conversations","messages","analytics_events","site_settings"];const data={exported_at:new Date().toISOString(),platform:"Souqna"};
+ for(const t of tables)data[t]=await sbFetch(`/rest/v1/${t}?select=*`).catch(()=>[]);
+ downloadFile(`souqna-backup-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(data,null,2),"application/json");toast("نُزّلت النسخة الاحتياطية ✓")}catch(e){toast(e.message)}}
+
+
+function updateChatBadges(){["chatCount","chatCountBottom"].forEach(id=>{const el=$(id);if(el){el.textContent=state.unreadMessages||"";el.classList.toggle("hidden",!state.unreadMessages)}})}
+async function pollMessages(){if(!cloudSession?.user)return;try{const msgs=await sbFetch('/rest/v1/messages?select=id,sender_id,is_read,body,created_at&order=created_at.desc&limit=100');const unread=msgs.filter(m=>!m.is_read&&m.sender_id!==currentUser()?.id);const before=state.unreadMessages||0;state.unreadMessages=unread.length;updateChatBadges();
+ if(unread.length>before){toast("💬 وصلتك رسالة جديدة في سوقنا");if(navigator.vibrate)navigator.vibrate([120,60,120]);if("Notification" in window&&Notification.permission==="granted")new Notification("رسالة جديدة في سوقنا",{body:unread[0].body.slice(0,90)})}}catch(e){}}
+setInterval(pollMessages,15000);setInterval(()=>{if(!document.hidden)loadCloud()},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadCloud()});window.addEventListener("focus",()=>loadCloud());
+async function enableMessageAlerts(){if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission();pollMessages();toast("تنبيهات الرسائل مفعّلة داخل سوقنا ✓")}
+
+
+async function resetPassword(){const email=$("a-email").value.trim();if(!email)return toast("اكتب بريدك الإلكتروني أولًا");
+ try{await sbFetch('/auth/v1/recover',{method:'POST',body:JSON.stringify({email,redirect_to:'https://souqna-ye.netlify.app'})});toast("أرسلنا رابط استعادة كلمة المرور إلى بريدك إن كان مسجلًا")}catch(e){toast(e.message)}}
+async function deleteAccount(){if(!confirm("حذف حسابك وإعلاناتك وبياناتك نهائيًا؟ لا يمكن التراجع."))return;if(prompt("اكتب كلمة حذف للتأكيد")!=="حذف")return toast("أُلغي حذف الحساب");
+ try{await sbFetch('/rest/v1/rpc/delete_my_account',{method:'POST',body:'{}'});saveCloudSession(null);state.session=null;state.users=[];save();render();showWelcome('register');toast("حُذف حسابك وبياناتك")}catch(e){toast(e.message)}}
+async function markSold(id){const x=state.listings.find(v=>v.id===id);const p=prompt("مبروك البيع 🎉 بكم بعت فعليًا؟ (اتركه كما هو إن بعت بسعر الإعلان)",x?x.price:"");if(p===null)return;try{await sbFetch(`/rest/v1/listings?id=eq.${id}`,{method:'PATCH',body:JSON.stringify({status:'sold',featured:false,price:Number(p)||x.price})});await trackEvent('sale',id);await loadCloud();openMine();toast("مبروك! سُجّلت البيعة في تقرير المبيعات")}catch(e){toast(e.message)}}
+async function relist(id){try{await sbFetch(`/rest/v1/listings?id=eq.${id}`,{method:'PATCH',body:JSON.stringify({status:'pending'})});await loadCloud();openMine();toast("أُعيد الإعلان للمراجعة")}catch(e){toast(e.message)}}
+async function deleteMyListing(id){if(!confirm("حذف إعلانك نهائيًا؟"))return;try{await sbFetch(`/rest/v1/listings?id=eq.${id}`,{method:'DELETE'});await loadCloud();openMine();toast("حُذف الإعلان")}catch(e){toast(e.message)}}
+
+
+let _tokenTries=0;async function registerDeviceToken(){try{const token=window.SouqnaAndroid&&SouqnaAndroid.getFcmToken?SouqnaAndroid.getFcmToken():'';if(!token||!currentUser()){if(++_tokenTries<12)setTimeout(registerDeviceToken,5000);return}
+ await sbFetch('/rest/v1/device_tokens?on_conflict=token',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({user_id:currentUser().id,token:token,platform:'android'})});}catch(e){if(++_tokenTries<12)setTimeout(registerDeviceToken,5000)}}
+
+$("f-city").innerHTML=GOVS.map(g=>`<option>${g}</option>`).join("");
+$("f-category").innerHTML=CATEGORIES.slice(1).map(c=>`<option>${c}</option>`).join("");
+document.body.classList.toggle("dark",state.dark);render();showView("home");
+if(!cloudSession&&!state.cloudMigrated){state.users=[];state.session=null;state.favorites=[];state.notices=[];state.reports=[];state.guest=false;state.welcomed=false;state.cloudMigrated=true;save();render()}
+if(!cloudSession&&!state.guest)showWelcome("register");loadCloud();
+if(window.SouqnaAndroid){const d=document.getElementById("dlApp");if(d)d.style.display="none"}else{document.body.classList.add("web")}if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+async function requestFeatured(id){const x=state.listings.find(v=>v.id===id);const price=Number(state.settings?.featured_price||5000);
+ $("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>⭐ ميّز إعلانك</h2><p>يظهر إعلانك <strong>${esc(x.title)}</strong> في الأعلى مع شارة مميز لمدة 7 أيام.</p><div class="notice">السعر: <strong>${money(price)} ر.ي</strong> لمدة 7 أيام<br>ادفع عبر التواصل مع إدارة سوقنا واتساب، وبعد تأكيد الدفع يُفعّل التمييز فورًا.</div><div class="actions"><button class="btn primary" onclick="submitFeatured('${id}')">إرسال طلب التمييز</button><a class="btn gold" target="_blank" href="https://wa.me/967781250733?text=${encodeURIComponent("أريد تمييز إعلاني في سوقنا: "+x.title)}">الدفع عبر واتساب</a></div>`;
+ $("modal").classList.remove("hidden")}
+async function submitFeatured(id){try{await sbFetch('/rest/v1/featured_requests',{method:'POST',body:JSON.stringify({listing_id:id,user_id:currentUser().id,days:7,amount:Number(state.settings?.featured_price||5000)})});closeModal();toast("أُرسل طلب التمييز ⭐ تواصل واتساب لإتمام الدفع")}catch(e){toast(e.message)}}
+async function approveFeatured(reqId,listingId){try{await sbFetch(`/rest/v1/featured_requests?id=eq.${reqId}`,{method:'PATCH',body:JSON.stringify({status:'approved'})});const until=new Date(Date.now()+7*86400000).toISOString();await sbFetch(`/rest/v1/listings?id=eq.${listingId}`,{method:'PATCH',body:JSON.stringify({featured:true,featured_until:until})});const lx=state.listings.find(v=>v.id===listingId);if(lx)await sbFetch('/rest/v1/notices',{method:'POST',body:JSON.stringify({user_id:lx.sellerId,title:'⭐ فُعّل تمييز إعلانك',body:lx.title+' مميز لمدة 7 أيام'})}).catch(()=>{});await loadCloud();renderAdmin();toast("فُعّل التمييز ⭐")}catch(e){toast(e.message)}}
+async function rejectFeatured(reqId){try{await sbFetch(`/rest/v1/featured_requests?id=eq.${reqId}`,{method:'PATCH',body:JSON.stringify({status:'rejected'})});await loadCloud();renderAdmin()}catch(e){toast(e.message)}}
+
+function openAI(){$("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>🤖 مساعد سوقنا الذكي</h2><p class="meta">اسألني عن النشر، التمييز، الأسعار، أو ابحث عن منتج وسأرشدك.</p><div class="aiquick">${["كيف أنشر إعلانًا؟","كم سعر التمييز؟","كيف أشتري؟","تواصل مع الإدارة"].map(q=>`<button class="chip" onclick="askAI('${q}')">${q}</button>`).join("")}</div><div class="aichat" id="aiChat"><div class="aimsg bot">أهلًا بك في سوقنا 👋 كيف أقدر أساعدك؟</div></div><form onsubmit="event.preventDefault();askAI(document.getElementById('aiInput').value);document.getElementById('aiInput').value=''" style="display:flex;gap:7px"><input id="aiInput" placeholder="اكتب سؤالك هنا…" style="flex:1"><button class="btn primary">إرسال</button></form>`;$("modal").classList.remove("hidden")}
+function aiReply(q){q=(q||"").trim();const price=money(Number(state.settings?.featured_price||5000));
+ if(/انشر|نشر|ابيع|بيع/.test(q))return "لنشر إعلان: اضغط زر «+ انشر» أسفل الشاشة، املأ العنوان والقسم والسعر والمحافظة، أرفق صورًا واضحة، ثم أرسل. سيصل إعلانك لإدارة سوقنا للمراجعة ثم يُنشر. النشر مجاني 🎉";
+ if(/تمييز|مميز|سعر/.test(q))return `الإعلان المميز ⭐ يظهر في الأعلى لمدة 7 أيام بسعر ${price} ر.ي. اطلبه من «إعلاناتي» بزر «ميّز إعلاني»، وادفع عبر واتساب الإدارة. 🎁 أول 50 بائعًا تمييزهم مجاني!`;
+ if(/اشتري|شراء|ادفع/.test(q))return "للشراء: افتح الإعلان واضغط «محادثة داخل سوقنا» أو «واتساب البائع». نصيحة أمان: عاين المنتج وتحقق من الأوراق قبل دفع أي مبلغ، ولا ترسل عربونًا لشخص لا تثق به.";
+ if(/تواصل|ادارة|إدارة|رقم|واتساب/.test(q))return "إدارة سوقنا: المهندس محمد غنيم — واتساب واتصال ‎+967 781 250 733‎، من شركة غنيم سوفت.";
+ if(/حساب|تسجيل|دخول/.test(q))return "إنشاء الحساب مجاني: اضغط «حسابي» ثم «إنشاء حساب»، واملأ الاسم والبريد وكلمة المرور ورقم الواتساب. حساب واحد للبيع والشراء معًا.";
+ if(/محافظ|مدين|صنعاء|عدن|تعز/.test(q))return "سوقنا يخدم كل محافظات اليمن. استخدم فلتر المحافظة أعلى الصفحة الرئيسية لعرض إعلانات مدينتك فقط.";
+ const found=state.listings.filter(x=>x.status==="approved"&&JSON.stringify(x).includes(q.replace(/ابحث عن|عايز|اريد|أريد/g,"").trim())).slice(0,3);
+ if(q.length>2&&found.length)return "وجدت لك: "+found.map(x=>`${x.title} بسعر ${money(x.price)} ${x.currency} في ${x.city}`).join("، ")+". ابحث عنها في الصفحة الرئيسية لعرض التفاصيل.";
+ return "أقدر أساعدك في: نشر إعلان، سعر التمييز ⭐، طريقة الشراء، إنشاء حساب، أو البحث عن منتج بالاسم. جرّب أحد الأزرار بالأعلى أو اكتب اسم المنتج الذي تبحث عنه."}
+function askAI(q){if(!q||!q.trim())return;const c=$("aiChat");c.innerHTML+=`<div class="aimsg me">${esc(q)}</div><div class="aimsg bot">${esc(aiReply(q))}</div>`;c.scrollTop=c.scrollHeight}
+
+async function refreshNow(){toast("جارٍ التحديث…");await loadCloud();toast(`تم التحديث ✅ المستخدمون: ${state.allProfiles?.length||0} · الإعلانات: ${state.listings.length}`)}
+
+async function sendBroadcast(e){e.preventDefault();try{const r=await fetch(SB_URL+'/functions/v1/send-push',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({broadcast:true,title:$("bc-title").value.trim(),body:$("bc-body").value.trim()})});const d=await r.json();toast(d.ok?"أُرسل الإشعار لجميع المستخدمين 📣":"تعذر الإرسال: "+JSON.stringify(d).slice(0,120))}catch(err){toast(err.message)}}
+
+function renderExtraFields(){const c=$("f-category").value;const box=$("extraFields");if(!box)return;
+ if(c.includes("عقارات"))box.innerHTML=`<div class="two"><label>المساحة<input id="sp-المساحة" placeholder="مثال: 10 لبن / 200 متر"></label><label>نوع الأوراق<select id="sp-الأوراق"><option></option><option>بصيرة</option><option>سجل عقاري</option><option>حكم محكمة</option><option>أخرى</option></select></label></div><div class="two"><label>على شارع<input id="sp-الشارع" placeholder="مثال: شارع 12 متر"></label><label>الغرف والحمامات<input id="sp-الغرف" placeholder="مثال: 4 غرف وحمامان"></label></div><div class="actions"><button class="btn gold" type="button" onclick="captureGPS()">📍 حدّد موقع الأرض GPS</button><span class="meta" id="gpsStatus">قف عند الأرض واضغط الزر، أو الصق رابط موقع في التفاصيل</span></div>`;
+ else if(c==="سيارات")box.innerHTML=`<div class="two"><label>الموديل<input id="sp-الموديل" placeholder="مثال: تويوتا هايلكس"></label><label>سنة الصنع<input id="sp-سنة الصنع" type="number" placeholder="2018"></label></div><div class="two"><label>القير<select id="sp-القير"><option></option><option>أوتوماتيك</option><option>عادي</option></select></label><label>الوقود<select id="sp-الوقود"><option></option><option>بنزين</option><option>ديزل</option></select></label></div><div class="two"><label>العداد<input id="sp-العداد" placeholder="مثال: 120 ألف كم"></label><label>الجمارك<select id="sp-الجمارك"><option></option><option>مجمرك</option><option>غير مجمرك</option></select></label></div>`;
+ else box.innerHTML=""}
+function collectSpecs(){const o={};document.querySelectorAll('[id^="sp-"]').forEach(el=>{if(el.value)o[el.id.slice(3)]=el.value});return o}
+function captureGPS(){if(!navigator.geolocation)return toast("جهازك لا يدعم تحديد الموقع");$("gpsStatus").textContent="جارٍ تحديد الموقع…";navigator.geolocation.getCurrentPosition(pos=>{window._gps={lat:pos.coords.latitude,lng:pos.coords.longitude};$("gpsStatus").textContent=`تم تحديد الموقع ✅ (${window._gps.lat.toFixed(5)}, ${window._gps.lng.toFixed(5)})`;toast("تم إرفاق موقع الأرض 📍")},err=>{$("gpsStatus").textContent="تعذر تحديد الموقع، فعّل GPS واسمح بالإذن";toast("تعذر تحديد الموقع")},{enableHighAccuracy:true,timeout:15000})}
+function requestStore(){const u=currentUser();if(!u)return requireAuth();$("modalBox").innerHTML=`<button class="close" onclick="closeModal()">×</button><h2>🏪 افتح متجرك في سوقنا</h2><p class="meta">متجرك يظهر بشارة 🏪 بجانب اسمك في إعلاناتك، والتفعيل عبر إدارة سوقنا.</p><form class="form" onsubmit="submitStore(event)"><label>اسم المتجر<input id="storeName" required value="${esc(u.name)}"></label><label>وصف المتجر<textarea id="storeDesc" placeholder="ماذا تبيع؟ وأين محلك؟"></textarea></label><button class="btn primary full" type="submit">إرسال طلب المتجر</button></form>`;$("modal").classList.remove("hidden")}
+async function submitStore(e){e.preventDefault();const u=currentUser();const name=$("storeName").value.trim();try{await sbFetch('/rest/v1/stores',{method:'POST',body:JSON.stringify({owner_id:u.id,name,description:$("storeDesc").value.trim(),active:false})});closeModal();toast("وصل طلب متجرك 🏪 فعّله عبر واتساب الإدارة");window.open("https://wa.me/967781250733?text="+encodeURIComponent("مرحبًا، أريد تفعيل متجري في سوقنا: "+name),"_blank")}catch(err){toast("لديك متجر مسجل من قبل أو تعذر الحفظ")}}
+function notifStatus(){const t=window.SouqnaAndroid&&SouqnaAndroid.getFcmToken?SouqnaAndroid.getFcmToken():"";toast(t?"إشعارات جوالك مفعّلة ✅":"الإشعارات غير مفعّلة بعد — افتح التطبيق واسمح بالإشعارات");registerDeviceToken()}
+async function rateSeller(listingId,sellerId){if(!requireAuth())return;const stars=Number(prompt("قيّم البائع من 1 إلى 5 نجوم"));if(!(stars>=1&&stars<=5))return;try{await sbFetch('/rest/v1/ratings',{method:'POST',body:JSON.stringify({listing_id:listingId,seller_id:sellerId,buyer_id:currentUser().id,stars})});toast("شكرًا، سُجّل تقييمك ⭐")}catch(e){toast("قيّمت هذا البائع من قبل أو تعذر الحفظ")}}
+async function saveSearch(){if(!requireAuth())return;try{await sbFetch('/rest/v1/saved_searches',{method:'POST',body:JSON.stringify({user_id:currentUser().id,category:activeCat,city:$("cityFilter")?.value||null,max_price:Number($("maxPrice")?.value)||null})});toast("حُفظ بحثك 🔔 سننبهك عند نزول إعلان مطابق")}catch(e){toast(e.message)}}
+</script>
+<button id="aiBtn" onclick="openAI()">🤖 مساعد سوقنا</button>
+</body>
+</html>
